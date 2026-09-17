@@ -22,6 +22,8 @@
 #   SANDBOX_IMAGE          docker image                 (default: vastai/linux-desktop:<pinned tag>)
 #   SANDBOX_PROVISION_URL  raw URL of remote-setup.sh   (default: main branch on GitHub)
 #   SANDBOX_SKILL_MODE     lightweight | full | web     (passed through to remote-setup.sh)
+#   SANDBOX_HTTPS          1 = serve the portal/desktop over HTTPS with the image's
+#                          self-signed certificate     (default: 0, plain HTTP like vast's template)
 #   SANDBOX_SSH_KEY        private key for `ssh`        (default: ssh's own defaults)
 #   VASTAI                 path to the vastai CLI
 
@@ -48,6 +50,7 @@ ENV_OPTS+=" -e PORTAL_CONFIG=\"$PORTAL\" -e SELKIES_ENCODER=x264enc"
 # Without "all", the NVIDIA runtime exposes compute only: no OpenGL for Slicer's 3D views.
 ENV_OPTS+=" -e NVIDIA_DRIVER_CAPABILITIES=all"
 ENV_OPTS+=" -e PROVISIONING_SCRIPT=$PROVISION_URL"
+[ "${SANDBOX_HTTPS:-0}" = 1 ] && ENV_OPTS+=" -e ENABLE_HTTPS=true"
 [ -n "${SANDBOX_SKILL_MODE:-}" ] && ENV_OPTS+=" -e SANDBOX_SKILL_MODE=$SANDBOX_SKILL_MODE"
 
 say()  { echo "==> $*"; }
@@ -86,14 +89,17 @@ def hp(key):
     m = ports.get(key) or []
     return m[0].get("HostPort") if m else None
 ip = d.get("public_ipaddr") or "?"
+# The image serves plain HTTP unless it was launched with ENABLE_HTTPS=true.
+env = json.dumps(d.get("extra_env") or "")
+scheme = "https" if "ENABLE_HTTPS" in env and "true" in env.split("ENABLE_HTTPS", 1)[1][:12].lower() else "http"
 print("    id       : %s   (%s, %s, $%.3f/h)" % (d.get("id"), d.get("gpu_name"), d.get("geolocation"), d.get("dph_total") or 0))
 print("    status   : %s  %s" % (d.get("actual_status"), (d.get("status_msg") or "").strip()[:100]))
 portal = hp("1111/tcp")
 if portal:
     tok = d.get("jupyter_token")
-    print("    portal   : https://%s:%s/%s" % (ip, portal, ("?token=" + tok) if tok else ""))
+    print("    portal   : %s://%s:%s/%s" % (scheme, ip, portal, ("?token=" + tok) if tok else ""))
     print("               (or press Open on https://cloud.vast.ai/instances/ , which logs you in)")
-    print("    desktop  : Selkies -> https://%s:%s/   Guacamole/VNC -> https://%s:%s/guacamole" % (ip, hp("6100/tcp"), ip, hp("6200/tcp")))
+    print("    desktop  : Selkies -> %s://%s:%s/   Guacamole/VNC -> %s://%s:%s/guacamole" % (scheme, ip, hp("6100/tcp"), scheme, ip, hp("6200/tcp")))
     print("    raw VNC  : %s:%s" % (ip, hp("5900/tcp")))
 else:
     print("    ports    : not mapped yet")
@@ -161,7 +167,7 @@ print("%s\t%s %.0fGB in %s at $%.3f/hour (reliability %.3f)" % (
 import json, sys
 try: d = json.load(sys.stdin)
 except ValueError: print("unknown"); sys.exit(0)
-print("%s|%s" % (d.get("actual_status"), (d.get("status_msg") or "").strip().splitlines()[-1][:90] if d.get("status_msg") else ""))' || echo unknown)
+print("%s|%s" % (d.get("actual_status") or "scheduling", (d.get("status_msg") or "").strip().splitlines()[-1][:90] if d.get("status_msg") else ""))' || echo unknown)
         [ "$status" != "$last" ] && info "[$(( i * 5 ))s] ${status/|/  }" && last=$status
         case "$status" in running\|*) break ;; esac
         sleep 5
@@ -196,7 +202,7 @@ cmd_wait() {
         # Echo each new "==> step" line once.
         while IFS= read -r line; do
             case "$seen" in *"$line"*) ;; *) info "$line"; seen+="$line"$'\n' ;; esac
-        done < <(grep -E '^==> |WARNING:' <<<"$log" || true)
+        done < <(grep -E '^==> \[|^    WARNING: ' <<<"$log" || true)
         if grep -q 'SANDBOX-READY' <<<"$log"; then
             say "Sandbox is ready. Open the desktop and follow sandbox/README.md from step 3."
             return 0

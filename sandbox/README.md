@@ -23,7 +23,9 @@ vastai set api-key <key>        # from https://cloud.vast.ai/manage-keys/
 ```
 
 Add an SSH public key at <https://cloud.vast.ai/manage-keys/> if you want `./launch.sh ssh`
-to work. Keep a small prepaid balance on the account; it is the hard cap on what a
+to work. If that key is not one of ssh's defaults, set `SANDBOX_SSH_KEY=~/.ssh/<key>`; if it
+has a passphrase, load it first with `ssh-add`. SSH is a convenience only: nothing in the
+setup depends on it. Keep a small prepaid balance on the account; it is the hard cap on what a
 forgotten instance can cost.
 
 ## 2. Launch
@@ -46,8 +48,11 @@ terminal, the setup is still running on the box; check it with either of these:
 ## 3. Open the desktop
 
 1. Go to <https://cloud.vast.ai/instances/> and press **Open** on the instance. This opens
-   the Instance Portal and signs you in. The direct URL printed by `launch.sh` works too;
-   the browser will warn about vast's self-signed certificate.
+   the Instance Portal and signs you in. The direct URL printed by `launch.sh` works too.
+   By default the portal and desktop are served over plain HTTP, as in vast's own
+   template (the WebRTC video itself is always encrypted). Launch with
+   `SANDBOX_HTTPS=1 ./launch.sh up` to serve them over HTTPS with the image's self-signed
+   certificate; the browser will then ask you to accept it.
 2. Choose **Selkies Low Latency Desktop** (WebRTC, best quality). If it does not connect
    from your network, use **Apache Guacamole Desktop (VNC)** instead. A native VNC client
    can connect to the `raw VNC` address from `./launch.sh status`.
