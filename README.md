@@ -148,6 +148,9 @@ environment** rather than on your everyday workstation:
   [vast.ai](https://vast.ai/),
   AWS, GCP, Azure, or any other cloud provider.  This isolates the Slicer
   process (and any data it loads) from your local machine.
+* **Ready-made cloud sandbox** — [sandbox/](sandbox/README.md) rents a
+  disposable vast.ai GPU desktop and sets up Slicer, VS Code, a coding agent
+  and this skill on it with one command.
 
 By keeping Slicer and the MCP server in an isolated environment you limit the
 blast radius of any unintended or malicious actions and reduce the chance of

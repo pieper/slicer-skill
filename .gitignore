@@ -47,3 +47,6 @@ Thumbs.db
 
 # vscode
 .vscode
+
+# Cloud sandbox: id of the rented vast.ai instance (sandbox/launch.sh)
+sandbox/.instance-id
