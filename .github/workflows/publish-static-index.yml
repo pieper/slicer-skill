@@ -1,0 +1,120 @@
+# Rebuilds the static search index from the current corpora and publishes it
+# to a Cloudflare R2 bucket (any S3-compatible bucket works the same way).
+#
+# Incremental: the builder compares against the published manifest, so a run
+# normally uploads one small delta segment per changed corpus plus
+# manifest.json. Base segments are rebuilt only when a delta grows past 15% of
+# its base, on a format change, or when run manually with "rebase".
+#
+# Setup (see static-index/README.md):
+#   vars:    STATIC_INDEX_PUBLIC_URL  public https URL of the bundle root
+#            R2_BUCKET                bucket name
+#            STATIC_INDEX_PREFIX      key prefix inside the bucket (may be empty)
+#   secrets: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY
+#            (an R2 API token with Object Read & Write on that bucket only)
+
+name: Publish static search index
+
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+    inputs:
+      rebase:
+        description: "Rebuild every base segment"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-static-index
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: vars.STATIC_INDEX_PUBLIC_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      PUBLIC_URL: ${{ vars.STATIC_INDEX_PUBLIC_URL }}
+      R2_BUCKET: ${{ vars.R2_BUCKET }}
+      R2_PREFIX: ${{ vars.STATIC_INDEX_PREFIX }}
+      R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      # R2 does not accept every checksum the AWS CLI now sends by default.
+      AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
+      AWS_RESPONSE_CHECKSUM_VALIDATION: WHEN_REQUIRED
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - run: pip install -r scripts/requirements.txt
+
+      - name: Fetch corpora
+        run: |
+          git clone -q --depth 1 https://github.com/Slicer/Slicer.git slicer-source
+          git clone -q --depth 1 https://github.com/pieper/slicer-discourse-archive.git slicer-discourse
+          # the dependencies at exactly the commits this Slicer pins
+          python scripts/slicer_pinned_deps.py slicer-source | while read -r name url ref; do
+            dest="slicer-dependencies/$name"
+            git init -q "$dest"
+            git -C "$dest" remote add origin "$url"
+            git -C "$dest" fetch -q --depth 1 origin "$ref"
+            git -C "$dest" -c advice.detachedHead=false checkout -q FETCH_HEAD
+          done
+
+      # Embeddings are cached by chunk text, so only new or edited chunks are
+      # embedded. Without this cache the first run embeds ~180k chunks (~1 h).
+      - name: Restore embedding cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .static-index-emb-cache
+          key: static-index-emb-${{ hashFiles('scripts/vector_lib.py') }}-${{ github.run_id }}
+          restore-keys: static-index-emb-${{ hashFiles('scripts/vector_lib.py') }}-
+
+      - name: Build
+        id: build
+        run: |
+          python scripts/build_static_index.py --out static-bundle --prev "$PUBLIC_URL" \
+            --report build-report.json ${{ inputs.rebase && '--rebase' || '' }}
+          cat build-report.json
+          echo "embeddings_added=$(jq .embeddings_added build-report.json)" >> "$GITHUB_OUTPUT"
+          echo "manifest_changed=$(jq .manifest_changed build-report.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Save embedding cache
+        if: steps.build.outputs.embeddings_added != '0'
+        uses: actions/cache/save@v4
+        with:
+          path: .static-index-emb-cache
+          key: static-index-emb-${{ hashFiles('scripts/vector_lib.py') }}-${{ github.run_id }}
+
+      # Segments first, manifest last: a client never sees a manifest that
+      # points at files that are not there yet. Old segments stay in place for
+      # clients still holding the previous manifest.
+      - name: Upload
+        if: steps.build.outputs.manifest_changed == 'true'
+        run: |
+          dest="s3://$R2_BUCKET/${R2_PREFIX:+$R2_PREFIX/}"
+          if [ -d static-bundle/seg ]; then
+            aws s3 cp static-bundle/seg "${dest}seg" --recursive --only-show-errors \
+              --endpoint-url "$R2_ENDPOINT" --content-type application/octet-stream \
+              --cache-control "public, max-age=31536000, immutable"
+          fi
+          aws s3 cp static-bundle/manifest.json "${dest}manifest.json" --only-show-errors \
+            --endpoint-url "$R2_ENDPOINT" --content-type application/json \
+            --cache-control "public, max-age=300"
+
+      - name: Check the published bundle
+        if: steps.build.outputs.manifest_changed == 'true'
+        run: |
+          sleep 10
+          python scripts/check_static_index.py "$PUBLIC_URL"

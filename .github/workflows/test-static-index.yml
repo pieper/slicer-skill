@@ -1,0 +1,47 @@
+name: Static index and chat tests
+
+on:
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "static-index/**"
+      - "chat/**"
+      - ".github/workflows/test-static-index.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "static-index/**"
+      - "chat/**"
+      - ".github/workflows/test-static-index.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - run: pip install -r scripts/requirements.txt
+      - name: Builder and reference reader
+        run: python scripts/test_static_index.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: static-index/js/package-lock.json
+      - name: JavaScript client
+        working-directory: static-index/js
+        run: |
+          npm ci --omit=optional
+          npm test
+      - name: Chat page (parsing, providers, agent loop)
+        run: node --test chat/test/*.test.mjs

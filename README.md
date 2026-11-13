@@ -153,6 +153,23 @@ By keeping Slicer and the MCP server in an isolated environment you limit the
 blast radius of any unintended or malicious actions and reduce the chance of
 accidentally exposing sensitive data.
 
+## Static search index (no local clones)
+
+`static-index/` publishes the same ranked search (BM25 + embeddings over the
+Slicer source, the Discourse archive and the dependencies) as plain files in a
+bucket. A browser tab, or `static-index/js/bin/slicer-skill-search-mcp.mjs`
+as an MCP server, then searches it with HTTP Range requests and caches what it
+fetches. Nothing has to be cloned or indexed locally. See
+[static-index/README.md](static-index/README.md).
+
+## Chat with Slicer in the browser: Slicerdome
+
+[Slicerdome](https://github.com/pieper/Slicerdome) ([try it](https://pieper.github.io/Slicerdome/))
+is built on this repository: a chat panel next to SlicerWeb (3D Slicer in the browser) whose
+model searches the static index made here (`scripts/build_static_index.py`, read in the browser
+by `static-index/js`) and runs Python in the live Slicer. It is its own repository, with a copy of
+the search client and the index published as a release.
+
 ## License
 
 This project is licensed under the [Apache License 2.0](LICENSE).

@@ -1,0 +1,29 @@
+{
+  "name": "slicer-skill-static-search",
+  "version": "0.1.0",
+  "description": "Search the slicer-skill corpora (Slicer source, Discourse archive, CTK, ...) from a static bucket with HTTP Range requests: in a browser tab or as an MCP server.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./mcp-tools": "./src/mcp-tools.js"
+  },
+  "bin": {
+    "slicer-skill-search-mcp": "bin/slicer-skill-search-mcp.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "optionalDependencies": {
+    "@huggingface/transformers": "4.3.1"
+  }
+}

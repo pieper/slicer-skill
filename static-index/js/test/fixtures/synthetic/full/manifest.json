@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "generated_at": "2026-11-07T19:04:17Z",
+ "tokenizer_version": 1,
+ "text_transform_version": 1,
+ "bm25": {
+  "method": "lucene",
+  "k1": 1.5,
+  "b": 0.75
+ },
+ "embedding": {
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dim": 384
+ },
+ "corpora": {
+  "synthetic": {
+   "label": "the synthetic source tree",
+   "kind": "source",
+   "repo": null,
+   "commit": null,
+   "url": null,
+   "n_docs": 83,
+   "segments": [
+    "seg/synthetic/acacc0aef984ab9bc341"
+   ]
+  }
+ }
+}

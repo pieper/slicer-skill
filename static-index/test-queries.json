@@ -1,0 +1,56 @@
+{
+  "comment": "Queries shared by the Python and JavaScript parity/recall tests. A mix of identifiers (where BM25 should win) and paraphrased questions of the kind asked on the Slicer forum (where vectors should win).",
+  "queries": {
+    "source": [
+      "arrayFromVolume",
+      "vtkMRMLScalarVolumeNode",
+      "slicer.util.getNode",
+      "qMRMLNodeComboBox",
+      "CMAKE_PREFIX_PATH",
+      "segment editor threshold effect",
+      "how to export a segmentation to STL",
+      "set window level of a volume display node",
+      "load a DICOM series from python",
+      "create a markups curve and measure its length",
+      "C++ loadable module template",
+      "apply and harden a linear transform",
+      "volume rendering preset",
+      "crop volume with an ROI",
+      "how do I run a CLI module from python and wait for it"
+    ],
+    "discourse": [
+      "segmentation to STL export",
+      "volume looks flipped after export",
+      "how to measure the volume of a segment",
+      "TotalSegmentator installation fails",
+      "arrayFromVolume",
+      "registration of two CT scans",
+      "markups fiducial coordinates to csv",
+      "python script to batch process many files",
+      "extension manager not working",
+      "4D sequence playback",
+      "Slicer crashes when loading large DICOM",
+      "how to install a python package in Slicer",
+      "draw a bounding box around a lesion",
+      "C++ build fails on windows",
+      "change the slice view background color"
+    ],
+    "ctk": [
+      "ctkDICOMDatabase",
+      "collapsible button widget",
+      "ctkPathLineEdit file filter",
+      "DICOM query retrieve",
+      "range slider with two handles"
+    ],
+    "vtkaddon": [
+      "vtkAddonMathUtilities matrix",
+      "volume rendering shader",
+      "streaming volume codec"
+    ],
+    "slicerexecutionmodel": [
+      "GenerateCLP xml parameter",
+      "ModuleDescriptionParser",
+      "how are command line module arguments parsed"
+    ]
+  }
+}

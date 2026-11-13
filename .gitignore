@@ -47,3 +47,9 @@ Thumbs.db
 
 # vscode
 .vscode
+
+# Static search bundle (scripts/build_static_index.py) and its embedding cache
+static-bundle/
+.static-index-emb-cache/
+static-index/js/node_modules/
+static-index/js/test/fixtures/real/

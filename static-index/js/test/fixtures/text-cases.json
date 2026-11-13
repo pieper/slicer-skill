@@ -1,0 +1,3163 @@
+{
+ "tokenize": [
+  {
+   "text": "vtkMRMLScalarVolumeNode",
+   "tokens": [
+    "vtkmrmlscalarvolumenode",
+    "vtk",
+    "mrml",
+    "scalar",
+    "volume",
+    "node"
+   ]
+  },
+  {
+   "text": "arrayFromVolume(volumeNode)",
+   "tokens": [
+    "arrayfromvolume",
+    "array",
+    "from",
+    "volume",
+    "volumenode",
+    "volume",
+    "node"
+   ]
+  },
+  {
+   "text": "slicer.util.getNode('CT')",
+   "tokens": [
+    "slicer",
+    "util",
+    "getnode",
+    "get",
+    "node",
+    "ct"
+   ]
+  },
+  {
+   "text": "CMAKE_PREFIX_PATH",
+   "tokens": [
+    "cmake_prefix_path",
+    "cmake",
+    "prefix",
+    "path"
+   ]
+  },
+  {
+   "text": "__init__",
+   "tokens": [
+    "init__",
+    "init"
+   ]
+  },
+  {
+   "text": "snake_case_name",
+   "tokens": [
+    "snake_case_name",
+    "snake",
+    "case",
+    "name"
+   ]
+  },
+  {
+   "text": "HTTPServerError",
+   "tokens": [
+    "httpservererror",
+    "http",
+    "server",
+    "error"
+   ]
+  },
+  {
+   "text": "XMLHttpRequest2",
+   "tokens": [
+    "xmlhttprequest2",
+    "xml",
+    "http",
+    "request",
+    "2"
+   ]
+  },
+  {
+   "text": "C++ and C# and F# and Objective-C and ObjectiveC",
+   "tokens": [
+    "cplusplus",
+    "and",
+    "csharp",
+    "and",
+    "fsharp",
+    "and",
+    "objectivec",
+    "objective",
+    "c",
+    "and",
+    "objectivec",
+    "objective",
+    "c"
+   ]
+  },
+  {
+   "text": "xC++ notC#",
+   "tokens": [
+    "xc",
+    "x",
+    "c",
+    "notc",
+    "not",
+    "c"
+   ]
+  },
+  {
+   "text": "Objective-Cfoo",
+   "tokens": [
+    "objective",
+    "cfoo"
+   ]
+  },
+  {
+   "text": "ÉObjective-C",
+   "tokens": [
+    "objective",
+    "c"
+   ]
+  },
+  {
+   "text": "value 42 and ٤٢ (Arabic-Indic) and 𝟒𝟐 (math)",
+   "tokens": [
+    "value",
+    "42",
+    "and",
+    "٤٢",
+    "arabic",
+    "indic",
+    "and",
+    "𝟒𝟐",
+    "math"
+   ]
+  },
+  {
+   "text": "naïve café",
+   "tokens": [
+    "na",
+    "ve",
+    "caf"
+   ]
+  },
+  {
+   "text": "ID_1234_abc",
+   "tokens": [
+    "id_1234_abc",
+    "id",
+    "1234",
+    "abc",
+    "id",
+    "1234",
+    "abc"
+   ]
+  },
+  {
+   "text": "a_b_C_d",
+   "tokens": [
+    "a_b_c_d",
+    "a",
+    "b",
+    "c",
+    "d",
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "text": "ABCDef",
+   "tokens": [
+    "abcdef",
+    "abc",
+    "def"
+   ]
+  },
+  {
+   "text": "getIJKToRASMatrix",
+   "tokens": [
+    "getijktorasmatrix",
+    "get",
+    "ijk",
+    "to",
+    "ras",
+    "matrix"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "   ",
+   "tokens": []
+  },
+  {
+   "text": "!!!",
+   "tokens": []
+  },
+  {
+   "text": "<p>HTML &amp; tags</p>",
+   "tokens": [
+    "p",
+    "html",
+    "amp",
+    "tags",
+    "p"
+   ]
+  },
+  {
+   "text": "tab\tseparated\tvalues",
+   "tokens": [
+    "tab",
+    "separated",
+    "values"
+   ]
+  },
+  {
+   "text": "UPPER lower MiXeD",
+   "tokens": [
+    "upper",
+    "lower",
+    "mixed",
+    "mi",
+    "xe",
+    "d"
+   ]
+  },
+  {
+   "text": "    :return: loaded node (if multiple nodes are loaded then a list of nodes).",
+   "tokens": [
+    "return",
+    "loaded",
+    "node",
+    "if",
+    "multiple",
+    "nodes",
+    "are",
+    "loaded",
+    "then",
+    "a",
+    "list",
+    "of",
+    "nodes"
+   ]
+  },
+  {
+   "text": "        else:",
+   "tokens": [
+    "else"
+   ]
+  },
+  {
+   "text": "      See :py:meth:`arrayFromVolume` for details.",
+   "tokens": [
+    "see",
+    "py",
+    "meth",
+    "arrayfromvolume",
+    "array",
+    "from",
+    "volume",
+    "for",
+    "details"
+   ]
+  },
+  {
+   "text": "      To ensure the FiberBundleFile reader is registered, the ``SlicerDMRI``",
+   "tokens": [
+    "to",
+    "ensure",
+    "the",
+    "fiberbundlefile",
+    "fiber",
+    "bundle",
+    "file",
+    "reader",
+    "is",
+    "registered",
+    "the",
+    "slicerdmri",
+    "slicer",
+    "dmri"
+   ]
+  },
+  {
+   "text": "def launchConsoleProcess(",
+   "tokens": [
+    "def",
+    "launchconsoleprocess",
+    "launch",
+    "console",
+    "process"
+   ]
+  },
+  {
+   "text": "            y = int(start[1] + frac * (end[1] - start[1]))",
+   "tokens": [
+    "y",
+    "int",
+    "start",
+    "1",
+    "frac",
+    "end",
+    "1",
+    "start",
+    "1"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "            return group, tag, priority",
+   "tokens": [
+    "return",
+    "group",
+    "tag",
+    "priority"
+   ]
+  },
+  {
+   "text": "#",
+   "tokens": []
+  },
+  {
+   "text": "    If there is no main window then the function has no effect.",
+   "tokens": [
+    "if",
+    "there",
+    "is",
+    "no",
+    "main",
+    "window",
+    "then",
+    "the",
+    "function",
+    "has",
+    "no",
+    "effect"
+   ]
+  },
+  {
+   "text": "            elif yColumnIndex == 0:",
+   "tokens": [
+    "elif",
+    "ycolumnindex",
+    "y",
+    "column",
+    "index",
+    "0"
+   ]
+  },
+  {
+   "text": "    from slicer import app",
+   "tokens": [
+    "from",
+    "slicer",
+    "import",
+    "app"
+   ]
+  },
+  {
+   "text": "    logging.info(message)",
+   "tokens": [
+    "logging",
+    "info",
+    "message"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "    \"arrayFromGridTransform\",",
+   "tokens": [
+    "arrayfromgridtransform",
+    "array",
+    "from",
+    "grid",
+    "transform"
+   ]
+  },
+  {
+   "text": "        def onClick(caller,event):",
+   "tokens": [
+    "def",
+    "onclick",
+    "on",
+    "click",
+    "caller",
+    "event"
+   ]
+  },
+  {
+   "text": "    \"\"\"Create VTK matrix from a 3x3 or 4x4 numpy array.",
+   "tokens": [
+    "create",
+    "vtk",
+    "matrix",
+    "from",
+    "a",
+    "3",
+    "x3",
+    "or",
+    "4",
+    "x4",
+    "numpy",
+    "array"
+   ]
+  },
+  {
+   "text": "    def __exit__(self, type, value, traceback):",
+   "tokens": [
+    "def",
+    "exit__",
+    "exit",
+    "self",
+    "type",
+    "value",
+    "traceback"
+   ]
+  },
+  {
+   "text": "def setViewControllersVisible(visible):",
+   "tokens": [
+    "def",
+    "setviewcontrollersvisible",
+    "set",
+    "view",
+    "controllers",
+    "visible",
+    "visible"
+   ]
+  },
+  {
+   "text": "    narrayTarget[:] = narray",
+   "tokens": [
+    "narraytarget",
+    "narray",
+    "target",
+    "narray"
+   ]
+  },
+  {
+   "text": "        pass",
+   "tokens": [
+    "pass"
+   ]
+  },
+  {
+   "text": "\"\"\"",
+   "tokens": []
+  },
+  {
+   "text": "      Forcing the application to exit may result in",
+   "tokens": [
+    "forcing",
+    "the",
+    "application",
+    "to",
+    "exit",
+    "may",
+    "result",
+    "in"
+   ]
+  },
+  {
+   "text": "    \"importClassesFromDirectory\",",
+   "tokens": [
+    "importclassesfromdirectory",
+    "import",
+    "classes",
+    "from",
+    "directory"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "def _readCMakeCache(var):",
+   "tokens": [
+    "def",
+    "readcmakecache",
+    "read",
+    "c",
+    "make",
+    "cache",
+    "var"
+   ]
+  },
+  {
+   "text": "        )",
+   "tokens": []
+  },
+  {
+   "text": "    \"\"\"Return the first node in the scene that matches the specified node name and node class.\"\"\"",
+   "tokens": [
+    "return",
+    "the",
+    "first",
+    "node",
+    "in",
+    "the",
+    "scene",
+    "that",
+    "matches",
+    "the",
+    "specified",
+    "node",
+    "name",
+    "and",
+    "node",
+    "class"
+   ]
+  },
+  {
+   "text": "            errorDisplay(errorMessage, detailedText=traceback.format_exc())",
+   "tokens": [
+    "errordisplay",
+    "error",
+    "display",
+    "errormessage",
+    "error",
+    "message",
+    "detailedtext",
+    "detailed",
+    "text",
+    "traceback",
+    "format_exc",
+    "format",
+    "exc"
+   ]
+  },
+  {
+   "text": "    updateEnvironment: dict[str, str] | None = None,",
+   "tokens": [
+    "updateenvironment",
+    "update",
+    "environment",
+    "dict",
+    "str",
+    "str",
+    "none",
+    "none"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "    except ImportError:",
+   "tokens": [
+    "except",
+    "importerror",
+    "import",
+    "error"
+   ]
+  },
+  {
+   "text": "    import slicer, vtk",
+   "tokens": [
+    "import",
+    "slicer",
+    "vtk"
+   ]
+  },
+  {
+   "text": "    nodes = getNodes(pattern, scene)",
+   "tokens": [
+    "nodes",
+    "getnodes",
+    "get",
+    "nodes",
+    "pattern",
+    "scene"
+   ]
+  },
+  {
+   "text": "        logging.error(\"Only zip archives are supported now, got \" + fileExtension)",
+   "tokens": [
+    "logging",
+    "error",
+    "only",
+    "zip",
+    "archives",
+    "are",
+    "supported",
+    "now",
+    "got",
+    "fileextension",
+    "file",
+    "extension"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "EXIT_FAILURE = 1",
+   "tokens": [
+    "exit_failure",
+    "exit",
+    "failure",
+    "1"
+   ]
+  },
+  {
+   "text": "    return progressIndicator",
+   "tokens": [
+    "return",
+    "progressindicator",
+    "progress",
+    "indicator"
+   ]
+  },
+  {
+   "text": "    \"\"\"",
+   "tokens": []
+  },
+  {
+   "text": "    :return: module widget object",
+   "tokens": [
+    "return",
+    "module",
+    "widget",
+    "object"
+   ]
+  },
+  {
+   "text": "    The returned array is just a copy and so any modification in the array will not affect the markup node.",
+   "tokens": [
+    "the",
+    "returned",
+    "array",
+    "is",
+    "just",
+    "a",
+    "copy",
+    "and",
+    "so",
+    "any",
+    "modification",
+    "in",
+    "the",
+    "array",
+    "will",
+    "not",
+    "affect",
+    "the",
+    "markup",
+    "node"
+   ]
+  },
+  {
+   "text": "            f\"registered by the {moduleName} module provided by the {extensionName} extension.\"",
+   "tokens": [
+    "f",
+    "registered",
+    "by",
+    "the",
+    "modulename",
+    "module",
+    "name",
+    "module",
+    "provided",
+    "by",
+    "the",
+    "extensionname",
+    "extension",
+    "name",
+    "extension"
+   ]
+  },
+  {
+   "text": "    :type tableNode: vtkMRMLTableNode or None",
+   "tokens": [
+    "type",
+    "tablenode",
+    "table",
+    "node",
+    "vtkmrmltablenode",
+    "vtk",
+    "mrml",
+    "table",
+    "node",
+    "or",
+    "none"
+   ]
+  },
+  {
+   "text": "      def onComplete(returnCode):",
+   "tokens": [
+    "def",
+    "oncomplete",
+    "on",
+    "complete",
+    "returncode",
+    "return",
+    "code"
+   ]
+  },
+  {
+   "text": "    \"\"\"",
+   "tokens": []
+  },
+  {
+   "text": "            logic = getModuleGui(module).logic",
+   "tokens": [
+    "logic",
+    "getmodulegui",
+    "get",
+    "module",
+    "gui",
+    "module",
+    "logic"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "    import vtk.util.numpy_support",
+   "tokens": [
+    "import",
+    "vtk",
+    "util",
+    "numpy_support",
+    "numpy",
+    "support"
+   ]
+  },
+  {
+   "text": "    .. code-block:: python",
+   "tokens": [
+    "code",
+    "block",
+    "python"
+   ]
+  },
+  {
+   "text": "    if blocking:",
+   "tokens": [
+    "if",
+    "blocking"
+   ]
+  },
+  {
+   "text": "    \"\"\"Display popup with a info message.",
+   "tokens": [
+    "display",
+    "popup",
+    "with",
+    "a",
+    "info",
+    "message"
+   ]
+  },
+  {
+   "text": "      If a value was associated with a key prior",
+   "tokens": [
+    "if",
+    "a",
+    "value",
+    "was",
+    "associated",
+    "with",
+    "a",
+    "key",
+    "prior"
+   ]
+  },
+  {
+   "text": "      import SampleData",
+   "tokens": [
+    "import",
+    "sampledata",
+    "sample",
+    "data"
+   ]
+  },
+  {
+   "text": "        if pointData.GetScalars():",
+   "tokens": [
+    "if",
+    "pointdata",
+    "point",
+    "data",
+    "getscalars",
+    "get",
+    "scalars"
+   ]
+  },
+  {
+   "text": "    :type mainWindowNeeded: bool, optional",
+   "tokens": [
+    "type",
+    "mainwindowneeded",
+    "main",
+    "window",
+    "needed",
+    "bool",
+    "optional"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "        raise RuntimeError(\"Could not find main window\")",
+   "tokens": [
+    "raise",
+    "runtimeerror",
+    "runtime",
+    "error",
+    "could",
+    "not",
+    "find",
+    "main",
+    "window"
+   ]
+  },
+  {
+   "text": "      If the ITK image is reallocated, calling this function is required.",
+   "tokens": [
+    "if",
+    "the",
+    "itk",
+    "image",
+    "is",
+    "reallocated",
+    "calling",
+    "this",
+    "function",
+    "is",
+    "required"
+   ]
+  },
+  {
+   "text": "        if method is None:",
+   "tokens": [
+    "if",
+    "method",
+    "is",
+    "none"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "    outputQueue = queue.Queue()",
+   "tokens": [
+    "outputqueue",
+    "output",
+    "queue",
+    "queue",
+    "queue"
+   ]
+  },
+  {
+   "text": "    \"\"\"",
+   "tokens": []
+  },
+  {
+   "text": "    will be written to disk. If needed, directories and sub-directories",
+   "tokens": [
+    "will",
+    "be",
+    "written",
+    "to",
+    "disk",
+    "if",
+    "needed",
+    "directories",
+    "and",
+    "sub",
+    "directories"
+   ]
+  },
+  {
+   "text": "    warnings.warn(\"_executePythonModule is deprecated, use executePythonModule instead\", DeprecationWarning, stacklevel=2)",
+   "tokens": [
+    "warnings",
+    "warn",
+    "executepythonmodule",
+    "execute",
+    "python",
+    "module",
+    "is",
+    "deprecated",
+    "use",
+    "executepythonmodule",
+    "execute",
+    "python",
+    "module",
+    "instead",
+    "deprecationwarning",
+    "deprecation",
+    "warning",
+    "stacklevel",
+    "2"
+   ]
+  },
+  {
+   "text": "def infoDisplay(text, windowTitle=None, parent=None, standardButtons=None, **kwargs):",
+   "tokens": [
+    "def",
+    "infodisplay",
+    "info",
+    "display",
+    "text",
+    "windowtitle",
+    "window",
+    "title",
+    "none",
+    "parent",
+    "none",
+    "standardbuttons",
+    "standard",
+    "buttons",
+    "none",
+    "kwargs"
+   ]
+  },
+  {
+   "text": "    vtkImage.SetOrigin((0, 0, 0))",
+   "tokens": [
+    "vtkimage",
+    "vtk",
+    "image",
+    "setorigin",
+    "set",
+    "origin",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "text": "    # Create plot series node(s)",
+   "tokens": [
+    "create",
+    "plot",
+    "series",
+    "node",
+    "s"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "    If there is no main window, or if the application is running in testing mode (``slicer.app.testingEnabled() == True``),",
+   "tokens": [
+    "if",
+    "there",
+    "is",
+    "no",
+    "main",
+    "window",
+    "or",
+    "if",
+    "the",
+    "application",
+    "is",
+    "running",
+    "in",
+    "testing",
+    "mode",
+    "slicer",
+    "app",
+    "testingenabled",
+    "testing",
+    "enabled",
+    "true"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "        for fileFormat in fileWriterExtensions:",
+   "tokens": [
+    "for",
+    "fileformat",
+    "file",
+    "format",
+    "in",
+    "filewriterextensions",
+    "file",
+    "writer",
+    "extensions"
+   ]
+  },
+  {
+   "text": "      # Returns immediately, UI stays responsive",
+   "tokens": [
+    "returns",
+    "immediately",
+    "ui",
+    "stays",
+    "responsive"
+   ]
+  },
+  {
+   "text": "      finally:",
+   "tokens": [
+    "finally"
+   ]
+  },
+  {
+   "text": "    \"loadShaderProperty\",",
+   "tokens": [
+    "loadshaderproperty",
+    "load",
+    "shader",
+    "property"
+   ]
+  },
+  {
+   "text": "  for (NodeReferencesType::iterator referenceIt = this->NodeReferences.begin(); referenceIt != this->NodeReferences.end(); ++referenceIt)",
+   "tokens": [
+    "for",
+    "nodereferencestype",
+    "node",
+    "references",
+    "type",
+    "iterator",
+    "referenceit",
+    "reference",
+    "it",
+    "this",
+    "nodereferences",
+    "node",
+    "references",
+    "begin",
+    "referenceit",
+    "reference",
+    "it",
+    "this",
+    "nodereferences",
+    "node",
+    "references",
+    "end",
+    "referenceit",
+    "reference",
+    "it"
+   ]
+  },
+  {
+   "text": "  // write the scene to disk, changes paths to relative",
+   "tokens": [
+    "write",
+    "the",
+    "scene",
+    "to",
+    "disk",
+    "changes",
+    "paths",
+    "to",
+    "relative"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "  }",
+   "tokens": []
+  },
+  {
+   "text": "  }",
+   "tokens": []
+  },
+  {
+   "text": "  glob.RecurseThroughSymlinksOff();",
+   "tokens": [
+    "glob",
+    "recursethroughsymlinksoff",
+    "recurse",
+    "through",
+    "symlinks",
+    "off"
+   ]
+  },
+  {
+   "text": "    vtkMRMLNode* node = vtkMRMLNode::SafeDownCast(nodes->GetItemAsObject(n));",
+   "tokens": [
+    "vtkmrmlnode",
+    "vtk",
+    "mrml",
+    "node",
+    "node",
+    "vtkmrmlnode",
+    "vtk",
+    "mrml",
+    "node",
+    "safedowncast",
+    "safe",
+    "down",
+    "cast",
+    "nodes",
+    "getitemasobject",
+    "get",
+    "item",
+    "as",
+    "object",
+    "n"
+   ]
+  },
+  {
+   "text": "std::string vtkMRMLScene::PercentEncode(std::string s)",
+   "tokens": [
+    "std",
+    "string",
+    "vtkmrmlscene",
+    "vtk",
+    "mrml",
+    "scene",
+    "percentencode",
+    "percent",
+    "encode",
+    "std",
+    "string",
+    "s"
+   ]
+  },
+  {
+   "text": "  this->RedoStack.push_back(newScene);",
+   "tokens": [
+    "this",
+    "redostack",
+    "redo",
+    "stack",
+    "push_back",
+    "push",
+    "back",
+    "newscene",
+    "new",
+    "scene"
+   ]
+  },
+  {
+   "text": "bool vtkMRMLScene::GetModifiedSinceRead(vtkCollection* modifiedNodes /*=nullptr*/)",
+   "tokens": [
+    "bool",
+    "vtkmrmlscene",
+    "vtk",
+    "mrml",
+    "scene",
+    "getmodifiedsinceread",
+    "get",
+    "modified",
+    "since",
+    "read",
+    "vtkcollection",
+    "vtk",
+    "collection",
+    "modifiednodes",
+    "modified",
+    "nodes",
+    "nullptr"
+   ]
+  },
+  {
+   "text": "    n->SetDisableModifiedEvent(1);",
+   "tokens": [
+    "n",
+    "setdisablemodifiedevent",
+    "set",
+    "disable",
+    "modified",
+    "event",
+    "1"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "#include \"vtkMRMLMarkupsFiducialNode.h\"",
+   "tokens": [
+    "include",
+    "vtkmrmlmarkupsfiducialnode",
+    "vtk",
+    "mrml",
+    "markups",
+    "fiducial",
+    "node",
+    "h"
+   ]
+  },
+  {
+   "text": "      }",
+   "tokens": []
+  },
+  {
+   "text": "    if (userMessages)",
+   "tokens": [
+    "if",
+    "usermessages",
+    "user",
+    "messages"
+   ]
+  },
+  {
+   "text": "      parser->SetFileName(URL.c_str());",
+   "tokens": [
+    "parser",
+    "setfilename",
+    "set",
+    "file",
+    "name",
+    "url",
+    "c_str",
+    "c",
+    "str"
+   ]
+  },
+  {
+   "text": "bool vtkMRMLScene::SaveSceneToSlicerDataBundleDirectory(const char* sdbDir, vtkImageData* screenShot /*=nullptr*/, vtkMRMLMessageCollection* userMessagesInput /*=nullptr*/)",
+   "tokens": [
+    "bool",
+    "vtkmrmlscene",
+    "vtk",
+    "mrml",
+    "scene",
+    "savescenetoslicerdatabundledirectory",
+    "save",
+    "scene",
+    "to",
+    "slicer",
+    "data",
+    "bundle",
+    "directory",
+    "const",
+    "char",
+    "sdbdir",
+    "sdb",
+    "dir",
+    "vtkimagedata",
+    "vtk",
+    "image",
+    "data",
+    "screenshot",
+    "screen",
+    "shot",
+    "nullptr",
+    "vtkmrmlmessagecollection",
+    "vtk",
+    "mrml",
+    "message",
+    "collection",
+    "usermessagesinput",
+    "user",
+    "messages",
+    "input",
+    "nullptr"
+   ]
+  },
+  {
+   "text": "  for (int i = 0; i < storageNode->GetNumberOfFileNames(); ++i)",
+   "tokens": [
+    "for",
+    "int",
+    "i",
+    "0",
+    "i",
+    "storagenode",
+    "storage",
+    "node",
+    "getnumberoffilenames",
+    "get",
+    "number",
+    "of",
+    "file",
+    "names",
+    "i"
+   ]
+  },
+  {
+   "text": "    ++referenceIt;",
+   "tokens": [
+    "referenceit",
+    "reference",
+    "it"
+   ]
+  },
+  {
+   "text": "    {",
+   "tokens": []
+  },
+  {
+   "text": "  {",
+   "tokens": []
+  },
+  {
+   "text": "  }",
+   "tokens": []
+  },
+  {
+   "text": "  for (n = 0; n < nnodes; n++)",
+   "tokens": [
+    "for",
+    "n",
+    "0",
+    "n",
+    "nnodes",
+    "n"
+   ]
+  },
+  {
+   "text": "  // Make sure the computed folder is a \"<SceneFileName>_Private\"-named subfolder of",
+   "tokens": [
+    "make",
+    "sure",
+    "the",
+    "computed",
+    "folder",
+    "is",
+    "a",
+    "scenefilename",
+    "scene",
+    "file",
+    "name",
+    "private",
+    "named",
+    "subfolder",
+    "of"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "    if (referringNodesIt != referenceIt->second.end())",
+   "tokens": [
+    "if",
+    "referringnodesit",
+    "referring",
+    "nodes",
+    "it",
+    "referenceit",
+    "reference",
+    "it",
+    "second",
+    "end"
+   ]
+  },
+  {
+   "text": "  vtkDebugMacro(\"Reset scene to point to the MRB directory \" << this->GetURL());",
+   "tokens": [
+    "vtkdebugmacro",
+    "vtk",
+    "debug",
+    "macro",
+    "reset",
+    "scene",
+    "to",
+    "point",
+    "to",
+    "the",
+    "mrb",
+    "directory",
+    "this",
+    "geturl",
+    "get",
+    "url"
+   ]
+  },
+  {
+   "text": "  }",
+   "tokens": []
+  },
+  {
+   "text": "}",
+   "tokens": []
+  },
+  {
+   "text": "      break;",
+   "tokens": [
+    "break"
+   ]
+  },
+  {
+   "text": "    {",
+   "tokens": []
+  },
+  {
+   "text": "  }",
+   "tokens": []
+  },
+  {
+   "text": "=========================================================================auto=*/",
+   "tokens": [
+    "auto"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "  //",
+   "tokens": []
+  },
+  {
+   "text": "//------------------------------------------------------------------------------",
+   "tokens": []
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "  this->RegisterNodeClass(vtkSmartPointer<vtkMRMLModelStorageNode>::New());",
+   "tokens": [
+    "this",
+    "registernodeclass",
+    "register",
+    "node",
+    "class",
+    "vtksmartpointer",
+    "vtk",
+    "smart",
+    "pointer",
+    "vtkmrmlmodelstoragenode",
+    "vtk",
+    "mrml",
+    "model",
+    "storage",
+    "node",
+    "new"
+   ]
+  },
+  {
+   "text": "  }",
+   "tokens": []
+  },
+  {
+   "text": "//------------------------------------------------------------------------------",
+   "tokens": []
+  },
+  {
+   "text": "  {",
+   "tokens": []
+  },
+  {
+   "text": "  {",
+   "tokens": []
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "    vtkErrorMacro(\"vtkMRMLScene::EndState failed: there was no previous state\");",
+   "tokens": [
+    "vtkerrormacro",
+    "vtk",
+    "error",
+    "macro",
+    "vtkmrmlscene",
+    "vtk",
+    "mrml",
+    "scene",
+    "endstate",
+    "end",
+    "state",
+    "failed",
+    "there",
+    "was",
+    "no",
+    "previous",
+    "state"
+   ]
+  },
+  {
+   "text": "  }",
+   "tokens": []
+  },
+  {
+   "text": "    }",
+   "tokens": []
+  },
+  {
+   "text": "#ifdef MRML_USE_vtkTeem",
+   "tokens": [
+    "ifdef",
+    "mrml_use_vtkteem",
+    "mrml",
+    "use",
+    "vtkteem",
+    "mrml",
+    "use",
+    "vtk",
+    "teem"
+   ]
+  },
+  {
+   "text": "      // (after the for loop).",
+   "tokens": [
+    "after",
+    "the",
+    "for",
+    "loop"
+   ]
+  },
+  {
+   "text": "    {",
+   "tokens": []
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "    vtkMRMLNode* node = n->CreateNodeInstance();",
+   "tokens": [
+    "vtkmrmlnode",
+    "vtk",
+    "mrml",
+    "node",
+    "node",
+    "n",
+    "createnodeinstance",
+    "create",
+    "node",
+    "instance"
+   ]
+  },
+  {
+   "text": "#include <vtksys/SystemTools.hxx>",
+   "tokens": [
+    "include",
+    "vtksys",
+    "systemtools",
+    "system",
+    "tools",
+    "hxx"
+   ]
+  },
+  {
+   "text": "      // The scene is set already so update the ID references for this new ID",
+   "tokens": [
+    "the",
+    "scene",
+    "is",
+    "set",
+    "already",
+    "so",
+    "update",
+    "the",
+    "id",
+    "references",
+    "for",
+    "this",
+    "new",
+    "id"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "    if (n->GetID())",
+   "tokens": [
+    "if",
+    "n",
+    "getid",
+    "get",
+    "id"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "  if (!n->GetAddToScene())",
+   "tokens": [
+    "if",
+    "n",
+    "getaddtoscene",
+    "get",
+    "add",
+    "to",
+    "scene"
+   ]
+  },
+  {
+   "text": "  }",
+   "tokens": []
+  },
+  {
+   "text": "  {",
+   "tokens": []
+  },
+  {
+   "text": "      vtkWarningMacro(\"Tag \" << tagName << \" has already been registered, unregistering previous node class \"",
+   "tokens": [
+    "vtkwarningmacro",
+    "vtk",
+    "warning",
+    "macro",
+    "tag",
+    "tagname",
+    "tag",
+    "name",
+    "has",
+    "already",
+    "been",
+    "registered",
+    "unregistering",
+    "previous",
+    "node",
+    "class"
+   ]
+  },
+  {
+   "text": "  {",
+   "tokens": []
+  },
+  {
+   "text": "      {",
+   "tokens": []
+  },
+  {
+   "text": "      return node;",
+   "tokens": [
+    "return",
+    "node"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "    return nullptr;",
+   "tokens": [
+    "return",
+    "nullptr"
+   ]
+  },
+  {
+   "text": "  if (itemIndex == 0)",
+   "tokens": [
+    "if",
+    "itemindex",
+    "item",
+    "index",
+    "0"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "  // clean up",
+   "tokens": [
+    "clean",
+    "up"
+   ]
+  },
+  {
+   "text": "}",
+   "tokens": []
+  },
+  {
+   "text": "  }",
+   "tokens": []
+  },
+  {
+   "text": "        !storableNode->GetModifiedSinceRead())",
+   "tokens": [
+    "storablenode",
+    "storable",
+    "node",
+    "getmodifiedsinceread",
+    "get",
+    "modified",
+    "since",
+    "read"
+   ]
+  },
+  {
+   "text": "    this->Modified();",
+   "tokens": [
+    "this",
+    "modified"
+   ]
+  },
+  {
+   "text": "  this->RegisterNodeClass(vtkSmartPointer<vtkMRMLBSplineTransformNode>::New());",
+   "tokens": [
+    "this",
+    "registernodeclass",
+    "register",
+    "node",
+    "class",
+    "vtksmartpointer",
+    "vtk",
+    "smart",
+    "pointer",
+    "vtkmrmlbsplinetransformnode",
+    "vtk",
+    "mrmlb",
+    "spline",
+    "transform",
+    "node",
+    "new"
+   ]
+  },
+  {
+   "text": "//------------------------------------------------------------------------------",
+   "tokens": []
+  },
+  {
+   "text": "      // nodes differ, copy from redo to current scene",
+   "tokens": [
+    "nodes",
+    "differ",
+    "copy",
+    "from",
+    "redo",
+    "to",
+    "current",
+    "scene"
+   ]
+  },
+  {
+   "text": "  int nnodes = nodes->GetNumberOfItems();",
+   "tokens": [
+    "int",
+    "nnodes",
+    "nodes",
+    "getnumberofitems",
+    "get",
+    "number",
+    "of",
+    "items"
+   ]
+  },
+  {
+   "text": "       ++referringNodesIt)",
+   "tokens": [
+    "referringnodesit",
+    "referring",
+    "nodes",
+    "it"
+   ]
+  },
+  {
+   "text": "  // As callbacks may want to look for the removed node, the nodeID list should",
+   "tokens": [
+    "as",
+    "callbacks",
+    "may",
+    "want",
+    "to",
+    "look",
+    "for",
+    "the",
+    "removed",
+    "node",
+    "the",
+    "nodeid",
+    "node",
+    "id",
+    "list",
+    "should"
+   ]
+  },
+  {
+   "text": "    node = it->second;",
+   "tokens": [
+    "node",
+    "it",
+    "second"
+   ]
+  },
+  {
+   "text": "    this->RemoveInvalidNodeReferences(addedNodes, this->ReservedIDs);",
+   "tokens": [
+    "this",
+    "removeinvalidnodereferences",
+    "remove",
+    "invalid",
+    "node",
+    "references",
+    "addednodes",
+    "added",
+    "nodes",
+    "this",
+    "reservedids",
+    "reserved",
+    "i",
+    "ds"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "  for idIndex in range(segmentIds.GetNumberOfValues()):",
+   "tokens": [
+    "for",
+    "idindex",
+    "id",
+    "index",
+    "in",
+    "range",
+    "segmentids",
+    "segment",
+    "ids",
+    "getnumberofvalues",
+    "get",
+    "number",
+    "of",
+    "values"
+   ]
+  },
+  {
+   "text": "normals.SetInputConnection(triangle_filter.GetOutputPort())",
+   "tokens": [
+    "normals",
+    "setinputconnection",
+    "set",
+    "input",
+    "connection",
+    "triangle_filter",
+    "triangle",
+    "filter",
+    "getoutputport",
+    "get",
+    "output",
+    "port"
+   ]
+  },
+  {
+   "text": "   ({\"category\": [\"SCT\", \"123037004\", \"Anatomical Structure\"], \"type\": [\"SCT\", \"113197003\", \"Ribs\"]}, 1),",
+   "tokens": [
+    "category",
+    "sct",
+    "123037004",
+    "anatomical",
+    "structure",
+    "type",
+    "sct",
+    "113197003",
+    "ribs",
+    "1"
+   ]
+  },
+  {
+   "text": "mean_Ijk = [mean_KjiCropped[2], mean_KjiCropped[1], mean_KjiCropped[0]] + np.array([segImageExtent[0], segImageExtent[2], segImageExtent[4]])",
+   "tokens": [
+    "mean_ijk",
+    "mean",
+    "ijk",
+    "mean",
+    "ijk",
+    "mean_kjicropped",
+    "mean",
+    "kjicropped",
+    "mean",
+    "kji",
+    "cropped",
+    "2",
+    "mean_kjicropped",
+    "mean",
+    "kjicropped",
+    "mean",
+    "kji",
+    "cropped",
+    "1",
+    "mean_kjicropped",
+    "mean",
+    "kjicropped",
+    "mean",
+    "kji",
+    "cropped",
+    "0",
+    "np",
+    "array",
+    "segimageextent",
+    "seg",
+    "image",
+    "extent",
+    "0",
+    "segimageextent",
+    "seg",
+    "image",
+    "extent",
+    "2",
+    "segimageextent",
+    "seg",
+    "image",
+    "extent",
+    "4"
+   ]
+  },
+  {
+   "text": "slicer.modules.segmentations.logic().ImportLabelmapToSegmentationNode(labelmapVolumeNode, seg)",
+   "tokens": [
+    "slicer",
+    "modules",
+    "segmentations",
+    "logic",
+    "importlabelmaptosegmentationnode",
+    "import",
+    "labelmap",
+    "to",
+    "segmentation",
+    "node",
+    "labelmapvolumenode",
+    "labelmap",
+    "volume",
+    "node",
+    "seg"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "```python",
+   "tokens": [
+    "python"
+   ]
+  },
+  {
+   "text": "Segment arrays can also be used in numpy operations to read/write the corresponding region of a volume:",
+   "tokens": [
+    "segment",
+    "arrays",
+    "can",
+    "also",
+    "be",
+    "used",
+    "in",
+    "numpy",
+    "operations",
+    "to",
+    "read",
+    "write",
+    "the",
+    "corresponding",
+    "region",
+    "of",
+    "a",
+    "volume"
+   ]
+  },
+  {
+   "text": "labelmapVolumeNode.GetDisplayNode().SetAndObserveColorNodeID(colorTableNode.GetID())  # just in case the custom color table has not been already associated with the labelmap volume",
+   "tokens": [
+    "labelmapvolumenode",
+    "labelmap",
+    "volume",
+    "node",
+    "getdisplaynode",
+    "get",
+    "display",
+    "node",
+    "setandobservecolornodeid",
+    "set",
+    "and",
+    "observe",
+    "color",
+    "node",
+    "id",
+    "colortablenode",
+    "color",
+    "table",
+    "node",
+    "getid",
+    "get",
+    "id",
+    "just",
+    "in",
+    "case",
+    "the",
+    "custom",
+    "color",
+    "table",
+    "has",
+    "not",
+    "been",
+    "already",
+    "associated",
+    "with",
+    "the",
+    "labelmap",
+    "volume"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "  pointListNode.AddControlPoint(centroid_ras, segmentName)",
+   "tokens": [
+    "pointlistnode",
+    "point",
+    "list",
+    "node",
+    "addcontrolpoint",
+    "add",
+    "control",
+    "point",
+    "centroid_ras",
+    "centroid",
+    "ras",
+    "segmentname",
+    "segment",
+    "name"
+   ]
+  },
+  {
+   "text": "In most cases, the most robust and flexible tool for creating empty shell models (e.g., vessel wall model from contrast agent segmentation) is the \"Hollow\" effect in Segment Editor module. However, for very thin shells, extrusion of the exported surface mesh representation may be just as robust and require less memory and computation time. In this case it may be a better approach to to export the segment to a mesh and extrude it along surface normal direction:",
+   "tokens": [
+    "in",
+    "most",
+    "cases",
+    "the",
+    "most",
+    "robust",
+    "and",
+    "flexible",
+    "tool",
+    "for",
+    "creating",
+    "empty",
+    "shell",
+    "models",
+    "e",
+    "g",
+    "vessel",
+    "wall",
+    "model",
+    "from",
+    "contrast",
+    "agent",
+    "segmentation",
+    "is",
+    "the",
+    "hollow",
+    "effect",
+    "in",
+    "segment",
+    "editor",
+    "module",
+    "however",
+    "for",
+    "very",
+    "thin",
+    "shells",
+    "extrusion",
+    "of",
+    "the",
+    "exported",
+    "surface",
+    "mesh",
+    "representation",
+    "may",
+    "be",
+    "just",
+    "as",
+    "robust",
+    "and",
+    "require",
+    "less",
+    "memory",
+    "and",
+    "computation",
+    "time",
+    "in",
+    "this",
+    "case",
+    "it",
+    "may",
+    "be",
+    "a",
+    "better",
+    "approach",
+    "to",
+    "to",
+    "export",
+    "the",
+    "segment",
+    "to",
+    "a",
+    "mesh",
+    "and",
+    "extrude",
+    "it",
+    "along",
+    "surface",
+    "normal",
+    "direction"
+   ]
+  },
+  {
+   "text": "# Show mean position value and jump to it in all slice viewers",
+   "tokens": [
+    "show",
+    "mean",
+    "position",
+    "value",
+    "and",
+    "jump",
+    "to",
+    "it",
+    "in",
+    "all",
+    "slice",
+    "viewers"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "  ras = [0,0,0]",
+   "tokens": [
+    "ras",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "text": "### Quantifying segments",
+   "tokens": [
+    "quantifying",
+    "segments"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "- [remove patient table from CT image](https://gist.github.com/lassoan/84d1f9a093dbb6a46c0fcc89279d8088)",
+   "tokens": [
+    "remove",
+    "patient",
+    "table",
+    "from",
+    "ct",
+    "image",
+    "https",
+    "gist",
+    "github",
+    "com",
+    "lassoan",
+    "84",
+    "d1f9a093dbb6a46c0fcc89279d8088"
+   ]
+  },
+  {
+   "text": "```python",
+   "tokens": [
+    "python"
+   ]
+  },
+  {
+   "text": "# Get selected segments in a 3D numpy array and updated segment metadata",
+   "tokens": [
+    "get",
+    "selected",
+    "segments",
+    "in",
+    "a",
+    "3",
+    "d",
+    "numpy",
+    "array",
+    "and",
+    "updated",
+    "segment",
+    "metadata"
+   ]
+  },
+  {
+   "text": "  segmentName = segmentationNode.GetSegmentation().GetSegment(segmentId).GetName()",
+   "tokens": [
+    "segmentname",
+    "segment",
+    "name",
+    "segmentationnode",
+    "segmentation",
+    "node",
+    "getsegmentation",
+    "get",
+    "segmentation",
+    "getsegment",
+    "get",
+    "segment",
+    "segmentid",
+    "segment",
+    "id",
+    "getname",
+    "get",
+    "name"
+   ]
+  },
+  {
+   "text": "printSegmentNames()",
+   "tokens": [
+    "printsegmentnames",
+    "print",
+    "segment",
+    "names"
+   ]
+  },
+  {
+   "text": "### Get histogram of a segmented region",
+   "tokens": [
+    "get",
+    "histogram",
+    "of",
+    "a",
+    "segmented",
+    "region"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "defaultSegmentEditorNode = slicer.vtkMRMLSegmentEditorNode()",
+   "tokens": [
+    "defaultsegmenteditornode",
+    "default",
+    "segment",
+    "editor",
+    "node",
+    "slicer",
+    "vtkmrmlsegmenteditornode",
+    "vtk",
+    "mrml",
+    "segment",
+    "editor",
+    "node"
+   ]
+  },
+  {
+   "text": "### Resample segmentation to higher resolution",
+   "tokens": [
+    "resample",
+    "segmentation",
+    "to",
+    "higher",
+    "resolution"
+   ]
+  },
+  {
+   "text": "# Create some model that will be added to a segmentation node",
+   "tokens": [
+    "create",
+    "some",
+    "model",
+    "that",
+    "will",
+    "be",
+    "added",
+    "to",
+    "a",
+    "segmentation",
+    "node"
+   ]
+  },
+  {
+   "text": "```",
+   "tokens": []
+  },
+  {
+   "text": "segmentationGeometryLogic.ResampleLabelmapsInSegmentationNode()",
+   "tokens": [
+    "segmentationgeometrylogic",
+    "segmentation",
+    "geometry",
+    "logic",
+    "resamplelabelmapsinsegmentationnode",
+    "resample",
+    "labelmaps",
+    "in",
+    "segmentation",
+    "node"
+   ]
+  },
+  {
+   "text": "erodeDilate.SetKernelSize(*kernelSize)",
+   "tokens": [
+    "erodedilate",
+    "erode",
+    "dilate",
+    "setkernelsize",
+    "set",
+    "kernel",
+    "size",
+    "kernelsize",
+    "kernel",
+    "size"
+   ]
+  },
+  {
+   "text": "This script toggles visibility of \"completed\" segments if Ctrl-k keyboard shortcut is pressed:",
+   "tokens": [
+    "this",
+    "script",
+    "toggles",
+    "visibility",
+    "of",
+    "completed",
+    "segments",
+    "if",
+    "ctrl",
+    "k",
+    "keyboard",
+    "shortcut",
+    "is",
+    "pressed"
+   ]
+  },
+  {
+   "text": "# Note that oversampling by a factor of 2 increases memory usage by a factor of 2 * 2 * 2 = 8.",
+   "tokens": [
+    "note",
+    "that",
+    "oversampling",
+    "by",
+    "a",
+    "factor",
+    "of",
+    "2",
+    "increases",
+    "memory",
+    "usage",
+    "by",
+    "a",
+    "factor",
+    "of",
+    "2",
+    "2",
+    "2",
+    "8"
+   ]
+  },
+  {
+   "text": "extracted_voxels, extracted_header = slicerio.extract_segments(voxels, header, segmentation_info, segment_names_to_labels)",
+   "tokens": [
+    "extracted_voxels",
+    "extracted",
+    "voxels",
+    "extracted_header",
+    "extracted",
+    "header",
+    "slicerio",
+    "extract_segments",
+    "extract",
+    "segments",
+    "voxels",
+    "header",
+    "segmentation_info",
+    "segmentation",
+    "info",
+    "segment_names_to_labels",
+    "segment",
+    "names",
+    "to",
+    "labels"
+   ]
+  },
+  {
+   "text": "slicer.modules.segmentations.logic().ExportAllSegmentsToLabelmapNode(segmentationNode, labelmapVolumeNode)",
+   "tokens": [
+    "slicer",
+    "modules",
+    "segmentations",
+    "logic",
+    "exportallsegmentstolabelmapnode",
+    "export",
+    "all",
+    "segments",
+    "to",
+    "labelmap",
+    "node",
+    "segmentationnode",
+    "segmentation",
+    "node",
+    "labelmapvolumenode",
+    "labelmap",
+    "volume",
+    "node"
+   ]
+  },
+  {
+   "text": "segStatLogic.getParameterNode().SetParameter(\"LabelmapSegmentStatisticsPlugin.obb_direction_ras_y.enabled\",str(True))",
+   "tokens": [
+    "segstatlogic",
+    "seg",
+    "stat",
+    "logic",
+    "getparameternode",
+    "get",
+    "parameter",
+    "node",
+    "setparameter",
+    "set",
+    "parameter",
+    "labelmapsegmentstatisticsplugin",
+    "labelmap",
+    "segment",
+    "statistics",
+    "plugin",
+    "obb_direction_ras_y",
+    "obb",
+    "direction",
+    "ras",
+    "y",
+    "enabled",
+    "str",
+    "true"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "```",
+   "tokens": []
+  },
+  {
+   "text": "# Save result into new model node",
+   "tokens": [
+    "save",
+    "result",
+    "into",
+    "new",
+    "model",
+    "node"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "```python",
+   "tokens": [
+    "python"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "  segmentIds.InsertNextValue(segmentId)",
+   "tokens": [
+    "segmentids",
+    "segment",
+    "ids",
+    "insertnextvalue",
+    "insert",
+    "next",
+    "value",
+    "segmentid",
+    "segment",
+    "id"
+   ]
+  },
+  {
+   "text": "  isSphere = paintEffect.integerParameter(\"BrushSphere\")",
+   "tokens": [
+    "issphere",
+    "is",
+    "sphere",
+    "painteffect",
+    "paint",
+    "effect",
+    "integerparameter",
+    "integer",
+    "parameter",
+    "brushsphere",
+    "brush",
+    "sphere"
+   ]
+  },
+  {
+   "text": "import numpy as np",
+   "tokens": [
+    "import",
+    "numpy",
+    "as",
+    "np"
+   ]
+  },
+  {
+   "text": "### Create a hollow model from boundary of solid segment",
+   "tokens": [
+    "create",
+    "a",
+    "hollow",
+    "model",
+    "from",
+    "boundary",
+    "of",
+    "solid",
+    "segment"
+   ]
+  },
+  {
+   "text": "```python",
+   "tokens": [
+    "python"
+   ]
+  },
+  {
+   "text": "segmentIds = vtk.vtkStringArray()",
+   "tokens": [
+    "segmentids",
+    "segment",
+    "ids",
+    "vtk",
+    "vtkstringarray",
+    "vtk",
+    "string",
+    "array"
+   ]
+  },
+  {
+   "text": "Get closed surface, if it does not exist, it will return None:",
+   "tokens": [
+    "get",
+    "closed",
+    "surface",
+    "if",
+    "it",
+    "does",
+    "not",
+    "exist",
+    "it",
+    "will",
+    "return",
+    "none"
+   ]
+  },
+  {
+   "text": "segmentationNode = getNode('Segmentation')  # source segmentation node",
+   "tokens": [
+    "segmentationnode",
+    "segmentation",
+    "node",
+    "getnode",
+    "get",
+    "node",
+    "segmentation",
+    "source",
+    "segmentation",
+    "node"
+   ]
+  },
+  {
+   "text": "# Create segmentation from a NIFTI + color table file",
+   "tokens": [
+    "create",
+    "segmentation",
+    "from",
+    "a",
+    "nifti",
+    "color",
+    "table",
+    "file"
+   ]
+  },
+  {
+   "text": "segmentId = \"Segment_1\"",
+   "tokens": [
+    "segmentid",
+    "segment",
+    "id",
+    "segment_1",
+    "segment",
+    "1",
+    "segment",
+    "1"
+   ]
+  },
+  {
+   "text": "segmentationNode = slicer.mrmlScene.AddNewNodeByClass(\"vtkMRMLSegmentationNode\")",
+   "tokens": [
+    "segmentationnode",
+    "segmentation",
+    "node",
+    "slicer",
+    "mrmlscene",
+    "mrml",
+    "scene",
+    "addnewnodebyclass",
+    "add",
+    "new",
+    "node",
+    "by",
+    "class",
+    "vtkmrmlsegmentationnode",
+    "vtk",
+    "mrml",
+    "segmentation",
+    "node"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "# Process segmentation",
+   "tokens": [
+    "process",
+    "segmentation"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "segmentModels = vtk.vtkCollection()",
+   "tokens": [
+    "segmentmodels",
+    "segment",
+    "models",
+    "vtk",
+    "vtkcollection",
+    "vtk",
+    "collection"
+   ]
+  },
+  {
+   "text": "segmentationNode = getNode(\"Segmentation\")",
+   "tokens": [
+    "segmentationnode",
+    "segmentation",
+    "node",
+    "getnode",
+    "get",
+    "node",
+    "segmentation"
+   ]
+  },
+  {
+   "text": "import nrrd",
+   "tokens": [
+    "import",
+    "nrrd"
+   ]
+  },
+  {
+   "text": "  segmentationsDisplayableManager.GetVisibleSegmentsForPosition(ras, segmentationNode.GetDisplayNode(), segmentIds)",
+   "tokens": [
+    "segmentationsdisplayablemanager",
+    "segmentations",
+    "displayable",
+    "manager",
+    "getvisiblesegmentsforposition",
+    "get",
+    "visible",
+    "segments",
+    "for",
+    "position",
+    "ras",
+    "segmentationnode",
+    "segmentation",
+    "node",
+    "getdisplaynode",
+    "get",
+    "display",
+    "node",
+    "segmentids",
+    "segment",
+    "ids"
+   ]
+  },
+  {
+   "text": "### Read and write a segment as a numpy array",
+   "tokens": [
+    "read",
+    "and",
+    "write",
+    "a",
+    "segment",
+    "as",
+    "a",
+    "numpy",
+    "array"
+   ]
+  },
+  {
+   "text": "extrude = vtk.vtkLinearExtrusionFilter()",
+   "tokens": [
+    "extrude",
+    "vtk",
+    "vtklinearextrusionfilter",
+    "vtk",
+    "linear",
+    "extrusion",
+    "filter"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "```",
+   "tokens": []
+  },
+  {
+   "text": "# Compute consistent surface normals",
+   "tokens": [
+    "compute",
+    "consistent",
+    "surface",
+    "normals"
+   ]
+  },
+  {
+   "text": "erodeDilate.SetDilateValue(1)",
+   "tokens": [
+    "erodedilate",
+    "erode",
+    "dilate",
+    "setdilatevalue",
+    "set",
+    "dilate",
+    "value",
+    "1"
+   ]
+  },
+  {
+   "text": "segmentationGeometryLogic.SetReferenceImageGeometryInSegmentationNode()",
+   "tokens": [
+    "segmentationgeometrylogic",
+    "segmentation",
+    "geometry",
+    "logic",
+    "setreferenceimagegeometryinsegmentationnode",
+    "set",
+    "reference",
+    "image",
+    "geometry",
+    "in",
+    "segmentation",
+    "node"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  },
+  {
+   "text": "For example, a common need when training AI tools is to assemble data sets from various sources, which use different label values for the same segments.",
+   "tokens": [
+    "for",
+    "example",
+    "a",
+    "common",
+    "need",
+    "when",
+    "training",
+    "ai",
+    "tools",
+    "is",
+    "to",
+    "assemble",
+    "data",
+    "sets",
+    "from",
+    "various",
+    "sources",
+    "which",
+    "use",
+    "different",
+    "label",
+    "values",
+    "for",
+    "the",
+    "same",
+    "segments"
+   ]
+  },
+  {
+   "text": "# Get closed surface representation of the segment",
+   "tokens": [
+    "get",
+    "closed",
+    "surface",
+    "representation",
+    "of",
+    "the",
+    "segment"
+   ]
+  },
+  {
+   "text": "### Get segments visible at a selected position",
+   "tokens": [
+    "get",
+    "segments",
+    "visible",
+    "at",
+    "a",
+    "selected",
+    "position"
+   ]
+  },
+  {
+   "text": "Slicer can import a labelmap volume into segmentation, visualize/edit the segmentation, then export the segmentation into labelmap volume - preserving the label values in the output. This is achieved by using a color node during labelmap node import and export, which assigns a name for each label value. Segment corresponding to a label value is found by matching the color name to the segment name.",
+   "tokens": [
+    "slicer",
+    "can",
+    "import",
+    "a",
+    "labelmap",
+    "volume",
+    "into",
+    "segmentation",
+    "visualize",
+    "edit",
+    "the",
+    "segmentation",
+    "then",
+    "export",
+    "the",
+    "segmentation",
+    "into",
+    "labelmap",
+    "volume",
+    "preserving",
+    "the",
+    "label",
+    "values",
+    "in",
+    "the",
+    "output",
+    "this",
+    "is",
+    "achieved",
+    "by",
+    "using",
+    "a",
+    "color",
+    "node",
+    "during",
+    "labelmap",
+    "node",
+    "import",
+    "and",
+    "export",
+    "which",
+    "assigns",
+    "a",
+    "name",
+    "for",
+    "each",
+    "label",
+    "value",
+    "segment",
+    "corresponding",
+    "to",
+    "a",
+    "label",
+    "value",
+    "is",
+    "found",
+    "by",
+    "matching",
+    "the",
+    "color",
+    "name",
+    "to",
+    "the",
+    "segment",
+    "name"
+   ]
+  },
+  {
+   "text": "isotropicSpacing = True",
+   "tokens": [
+    "isotropicspacing",
+    "isotropic",
+    "spacing",
+    "true"
+   ]
+  },
+  {
+   "text": "# Modify the segmentation",
+   "tokens": [
+    "modify",
+    "the",
+    "segmentation"
+   ]
+  },
+  {
+   "text": "# Turn of surface smoothing",
+   "tokens": [
+    "turn",
+    "of",
+    "surface",
+    "smoothing"
+   ]
+  },
+  {
+   "text": "  appLogic = slicer.app.applicationLogic()",
+   "tokens": [
+    "applogic",
+    "app",
+    "logic",
+    "slicer",
+    "app",
+    "applicationlogic",
+    "application",
+    "logic"
+   ]
+  },
+  {
+   "text": "sliceViewLabel = \"Red\"  # any slice view where segmentation node is visible works",
+   "tokens": [
+    "sliceviewlabel",
+    "slice",
+    "view",
+    "label",
+    "red",
+    "any",
+    "slice",
+    "view",
+    "where",
+    "segmentation",
+    "node",
+    "is",
+    "visible",
+    "works"
+   ]
+  },
+  {
+   "text": "",
+   "tokens": []
+  }
+ ],
+ "splitlines": [
+  {
+   "text": "",
+   "lines": []
+  },
+  {
+   "text": "a",
+   "lines": [
+    "a"
+   ]
+  },
+  {
+   "text": "a\n",
+   "lines": [
+    "a"
+   ]
+  },
+  {
+   "text": "a\n\nb",
+   "lines": [
+    "a",
+    "",
+    "b"
+   ]
+  },
+  {
+   "text": "\n",
+   "lines": [
+    ""
+   ]
+  },
+  {
+   "text": "\n\n",
+   "lines": [
+    "",
+    ""
+   ]
+  },
+  {
+   "text": "a\r\nb\rc\nd",
+   "lines": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "text": "a\u000bb\fc",
+   "lines": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "text": "a\u001cb\u001dc\u001ed",
+   "lines": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "text": "ab c d",
+   "lines": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "text": "x\u001fy",
+   "lines": [
+    "x\u001fy"
+   ]
+  },
+  {
+   "text": "trailing\r\n",
+   "lines": [
+    "trailing"
+   ]
+  },
+  {
+   "text": "  \n\t\n",
+   "lines": [
+    "  ",
+    "\t"
+   ]
+  },
+  {
+   "text": "line nbsp",
+   "lines": [
+    "line nbsp"
+   ]
+  }
+ ],
+ "best_snippet": [
+  {
+   "text": "# header\n\ndef arrayFromVolume(volumeNode):\n    '''Return voxel array'''\n   \n    return slicer.util.arrayFromVolume(volumeNode)\n\nx = 1\n\u001f",
+   "query": "arrayFromVolume",
+   "line": 3,
+   "snippet": "# header\n\ndef arrayFromVolume(volumeNode):\n    '''Return voxel array'''\n   "
+  },
+  {
+   "text": "# header\n\ndef arrayFromVolume(volumeNode):\n    '''Return voxel array'''\n   \n    return slicer.util.arrayFromVolume(volumeNode)\n\nx = 1\n\u001f",
+   "query": "voxel array return",
+   "line": 4,
+   "snippet": "\ndef arrayFromVolume(volumeNode):\n    '''Return voxel array'''\n   \n    return slicer.util.arrayFromVolume(volumeNode)"
+  },
+  {
+   "text": "# header\n\ndef arrayFromVolume(volumeNode):\n    '''Return voxel array'''\n   \n    return slicer.util.arrayFromVolume(volumeNode)\n\nx = 1\n\u001f",
+   "query": "nothing matches here",
+   "line": 1,
+   "snippet": "# header\n\ndef arrayFromVolume(volumeNode):\n    '''Return voxel array'''\n   "
+  },
+  {
+   "text": "# header\n\ndef arrayFromVolume(volumeNode):\n    '''Return voxel array'''\n   \n    return slicer.util.arrayFromVolume(volumeNode)\n\nx = 1\n\u001f",
+   "query": "x",
+   "line": 8,
+   "snippet": "   \n    return slicer.util.arrayFromVolume(volumeNode)\n\nx = 1\n\u001f"
+  }
+ ],
+ "read_lines": [
+  {
+   "text": "# header\n\ndef arrayFromVolume(volumeNode):\n    '''Return voxel array'''\n   \n    return slicer.util.arrayFromVolume(volumeNode)\n\nx = 1\n\u001f",
+   "l0": 1,
+   "l1": 3,
+   "snippet": "# header\n\ndef arrayFromVolume(volumeNode):"
+  },
+  {
+   "text": "# header\n\ndef arrayFromVolume(volumeNode):\n    '''Return voxel array'''\n   \n    return slicer.util.arrayFromVolume(volumeNode)\n\nx = 1\n\u001f",
+   "l0": 3,
+   "l1": 20,
+   "snippet": "def arrayFromVolume(volumeNode):\n    '''Return voxel array'''\n   \n    return slicer.util.arrayFromVolume(volumeNode)\n\nx = 1\n\u001f"
+  },
+  {
+   "text": "# header\n\ndef arrayFromVolume(volumeNode):\n    '''Return voxel array'''\n   \n    return slicer.util.arrayFromVolume(volumeNode)\n\nx = 1\n\u001f",
+   "l0": 8,
+   "l1": 9,
+   "snippet": "x = 1\n\u001f"
+  },
+  {
+   "text": "# header\n\ndef arrayFromVolume(volumeNode):\n    '''Return voxel array'''\n   \n    return slicer.util.arrayFromVolume(volumeNode)\n\nx = 1\n\u001f",
+   "l0": 40,
+   "l1": 50,
+   "snippet": ""
+  }
+ ]
+}
