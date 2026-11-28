@@ -5,6 +5,18 @@ programming questions related to [3D Slicer](https://www.slicer.org).  The prima
 content is `SKILL.md` which describes how an agent can prepare its environment and what
 resources are available for search.
 
+## Search Slicer in your browser
+
+**https://pieper.github.io/slicer-skill/** searches the
+[Slicer forum](https://discourse.slicer.org), the Slicer source and its CTK, vtkAddon and
+SlicerExecutionModel dependencies, by words and by meaning. Forum results show the matching post
+(with its images) and link to it on the forum; code results show the matching lines and link to
+them on GitHub at the commit that was indexed. The index is rebuilt every day by a GitHub Action
+in this repository, and the search runs entirely in the browser: no server, nothing to install.
+
+AI agents can use the same index without any local setup, through the MCP server in
+`static-index/js` (see [Static search index](#static-search-index-no-local-clones) below).
+
 ## Getting started
 
 1. Read `SKILL.md` for detailed information about the expected workflow and data
@@ -157,11 +169,18 @@ accidentally exposing sensitive data.
 
 `static-index/` publishes the same ranked search (BM25 + embeddings over the
 Slicer source, the Discourse archive and the dependencies) as plain files,
-rebuilt daily on GitHub Pages at https://pieper.github.io/slicer-skill/
-([try it](https://pieper.github.io/slicer-skill/demo/?bundle=..)). A browser
-tab, or `static-index/js/bin/slicer-skill-search-mcp.mjs` as an MCP server,
-searches it with HTTP Range requests and caches what it fetches. Nothing has to
-be cloned or indexed locally. See [static-index/README.md](static-index/README.md).
+rebuilt daily and published with its search page at
+https://pieper.github.io/slicer-skill/. A browser tab, or
+`static-index/js/bin/slicer-skill-search-mcp.mjs` as an MCP server, searches it
+with HTTP Range requests and caches what it fetches. Nothing has to be cloned
+or indexed locally:
+
+```sh
+cd /path/to/slicer-skill/static-index/js && npm install
+claude mcp add slicer-skill-static -- node /path/to/slicer-skill/static-index/js/bin/slicer-skill-search-mcp.mjs
+```
+
+See [static-index/README.md](static-index/README.md).
 
 ## Chat with Slicer in the browser: Slicerdome
 

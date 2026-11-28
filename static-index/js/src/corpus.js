@@ -7,7 +7,7 @@
 // a local `abs_path`.
 
 import { Segment } from "./segment.js";
-import { bestSnippet, pySplitlines, readLines, tokenize } from "./text.js";
+import { bestSnippet, forumPost, pySplitlines, readLines, tokenize } from "./text.js";
 
 export const DEFAULT_NPROBE = 64;
 const KEY_BASE = 2 ** 32; // (segment, doc) -> one number
@@ -48,14 +48,28 @@ export class Corpus {
     return n;
   }
 
-  url(path, line = 1) {
+  /** A link to `path` in its original source; for code, to lines line..lineEnd at the indexed commit. */
+  url(path, line = 1, lineEnd = line) {
     const spec = this.info.url;
     if (!spec) return null;
     if (spec.regex) {
       const m = new RegExp(spec.regex).exec(path);
       return m ? spec.template.replace("{1}", m[1]) : null;
     }
-    return spec.template.replace("{path}", encodeURI(path)).replace("{line}", String(line || 1));
+    const lines = lineEnd > line ? `${line}-L${lineEnd}` : String(line || 1);
+    return spec.template.replace("{path}", encodeURI(path)).replace("{line}", lines);
+  }
+
+  /**
+   * Where a search hit is in the original: for a forum topic, the post its lines are in
+   * (…/t/<slug>/<topic>/<post>) and the topic's title; for code, its lines at the indexed commit.
+   */
+  async origin(hit) {
+    const lineEnd = hit.line + Math.max(0, hit.snippet.split("\n").length - 1);
+    if (this.info.kind !== "discourse") return { url: this.url(hit.path, hit.line, lineEnd), title: null };
+    const p = forumPost(await this.segments[hit.seg].text(hit.doc), hit.line);
+    const topic = p.topicUrl || this.url(hit.path);
+    return { url: topic && p.post ? `${topic}/${p.post}` : topic, title: p.title };
   }
 
   // ── lexical ──────────────────────────────────────────────────────────────

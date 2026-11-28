@@ -96,3 +96,26 @@ export function readLines(text, lineStart, lineEnd, maxLines = 8) {
   const end = Math.min(lines.length, start + Math.min(maxLines, lineEnd - lineStart + 1));
   return lines.slice(start, end).join("\n");
 }
+
+const POST_HEADER = /^## Post #(\d+) by @(\S+) \(([^)]*)\)/;
+
+/**
+ * The forum post that line `line` (1-based) of a topic rendered by slicer-discourse-archive is
+ * in: {title, topicUrl, post, author, date, body (the post's HTML), line (its header line)}.
+ * A line above the first post (the title and topic header) counts as the first post's;
+ * `post` is null only when the topic has no posts.
+ */
+export function forumPost(text, line) {
+  const lines = pySplitlines(text);
+  const title = lines.find((l) => l.startsWith("# "))?.slice(2).trim() || null;
+  const topicUrl = /^\*\*URL\*\*: (\S+)/m.exec(text)?.[1] || null;
+  let i = Math.min(Math.max(line, 1), lines.length) - 1;
+  while (i >= 0 && !POST_HEADER.test(lines[i])) i--;
+  if (i < 0) i = lines.findIndex((l) => POST_HEADER.test(l));
+  if (i < 0) return { title, topicUrl, post: null };
+  const [, number, author, date] = POST_HEADER.exec(lines[i]);
+  let end = i + 1;
+  while (end < lines.length && !POST_HEADER.test(lines[end])) end++;
+  const body = lines.slice(i + 1, end).join("\n").replace(/\n---\s*$/, "").trim();
+  return { title, topicUrl, post: Number(number), author, date, body, line: i + 1 };
+}

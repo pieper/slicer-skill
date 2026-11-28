@@ -1,12 +1,13 @@
 # Rebuilds the static search index from the current corpora and publishes it
 # on this repository's GitHub Pages site (https://<owner>.github.io/<repo>/),
-# with the in-browser search demo at demo/.
+# whose front page is the search page (static-index/js/index.html).
 #
 # A Pages deploy replaces the whole site, so the job first copies the live
 # index, then builds on top of it. Unchanged corpora keep their segments, a
 # changed corpus gets a new small delta (or, now and then, a new base), and
 # the segments of the manifest being replaced stay one more day for clients
-# that still hold it. When nothing changed, nothing is deployed.
+# that still hold it. A scheduled run with no index changes deploys nothing;
+# a manual run, or a push that changes the page or the client, always deploys.
 #
 # Setup: Settings → Pages → Build and deployment → Source: GitHub Actions.
 # Then run this workflow once by hand. The first run embeds every chunk (about
@@ -17,6 +18,12 @@ name: Publish static search index
 on:
   schedule:
     - cron: "23 7 * * *"
+  push:
+    branches: [main]
+    paths:
+      - static-index/js/index.html
+      - static-index/js/src/**
+      - .github/workflows/publish-static-index.yml
   workflow_dispatch:
     inputs:
       rebase:
@@ -39,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     outputs:
-      deploy: ${{ steps.build.outputs.manifest_changed }}
+      deploy: ${{ steps.build.outputs.deploy }}
       url: ${{ steps.pages.outputs.base_url }}
     steps:
       - uses: actions/checkout@v7
@@ -87,7 +94,11 @@ jobs:
             ${{ inputs.rebase && '--rebase' || '' }}
           cat build-report.json
           echo "embeddings_added=$(jq .embeddings_added build-report.json)" >> "$GITHUB_OUTPUT"
-          echo "manifest_changed=$(jq .manifest_changed build-report.json)" >> "$GITHUB_OUTPUT"
+          changed=$(jq .manifest_changed build-report.json)
+          echo "manifest_changed=$changed" >> "$GITHUB_OUTPUT"
+          if [ "$changed" = true ] || [ "${{ github.event_name }}" != schedule ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Save embedding cache
         if: steps.build.outputs.embeddings_added != '0'
@@ -100,21 +111,11 @@ jobs:
         if: steps.build.outputs.manifest_changed == 'true'
         run: python scripts/check_static_index.py site
 
-      - name: Add the search demo
-        if: steps.build.outputs.manifest_changed == 'true'
-        run: |
-          cp -R static-index/js/src static-index/js/demo site/
-          cat > site/index.html <<'EOF'
-          <!doctype html>
-          <meta charset="utf-8">
-          <title>slicer-skill search index</title>
-          <meta http-equiv="refresh" content="0; url=demo/?bundle=..">
-          <p>The slicer-skill search index (<a href="manifest.json">manifest.json</a>).
-          <a href="demo/?bundle=..">Search it in the browser</a>, or see
-          <a href="https://github.com/${{ github.repository }}/tree/main/static-index">static-index</a>.</p>
-          EOF
+      - name: Add the search page
+        if: steps.build.outputs.deploy == 'true'
+        run: cp -R static-index/js/index.html static-index/js/src site/
 
-      - if: steps.build.outputs.manifest_changed == 'true'
+      - if: steps.build.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
           path: site

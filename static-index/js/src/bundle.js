@@ -94,10 +94,15 @@ export class Bundle {
 
   async #embed(query) {
     if (!this.embedder || !this.manifest.embedding) return null;
+    // Searching every corpus with one query embeds it once.
+    if (this.lastEmbed?.query !== query || this.lastEmbed.embedder !== this.embedder) {
+      this.lastEmbed = { query, embedder: this.embedder, vec: this.embedder.embed(query) };
+    }
     try {
-      return await this.embedder.embed(query);
+      return await this.lastEmbed.vec;
     } catch (err) {
       this.embedError = String(err?.message || err);
+      this.lastEmbed = null;
       return null;
     }
   }
@@ -135,12 +140,9 @@ export class Bundle {
       mode: resolved,
       lexical_weight: hybrid ? lexicalWeight : null,
       vector_weight: hybrid ? vectorWeight : null,
-      results: hits.map((h) => ({
-        path: h.path,
-        url: corpus.url(h.path, h.line),
-        score: round(h.score, 3),
-        line: h.line,
-        snippet: h.snippet,
+      results: await Promise.all(hits.map(async (h) => {
+        const { url, title } = await corpus.origin(h);
+        return { path: h.path, ...(title ? { title } : {}), url, score: round(h.score, 3), line: h.line, snippet: h.snippet };
       })),
     };
   }

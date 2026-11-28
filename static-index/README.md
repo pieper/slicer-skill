@@ -6,8 +6,8 @@ files, and a JavaScript client that searches them with HTTP Range requests. No
 server runs anywhere: a browser tab or a local MCP server fetches only the
 bytes a query needs and caches them.
 
-It is rebuilt daily and published at **https://pieper.github.io/slicer-skill/**
-([search it in the browser](https://pieper.github.io/slicer-skill/demo/?bundle=..)).
+It is rebuilt daily and published at **https://pieper.github.io/slicer-skill/**,
+whose front page searches it in the browser.
 
 ```
 scripts/build_static_index.py        build or incrementally update a bundle
@@ -16,7 +16,7 @@ scripts/check_static_index.py        check a published bundle
 scripts/mirror_static_index.py       copy a published bundle (before a Pages deploy)
 scripts/slicer_pinned_deps.py        dependency commits a Slicer checkout pins
 static-index/FORMAT.md               the file format
-static-index/js/                     the client: library, MCP server, demo page, tests
+static-index/js/                     the client: library, MCP server, search page, tests
 .github/workflows/publish-static-index.yml   daily incremental publish to GitHub Pages
 ```
 
@@ -68,7 +68,7 @@ on top for cold queries.
 .venv/bin/python scripts/build_static_index.py --out static-bundle --seed-vector-index .vector-index
 cd static-index/js && npm install
 node tools/serve.mjs --bundle ../../static-bundle      # bucket-like server with Range + CORS
-# open http://localhost:8791/demo/?bundle=/bundle
+# open http://localhost:8791/?bundle=/bundle
 ```
 
 `--seed-vector-index` reuses the vectors already computed for the local
@@ -85,7 +85,9 @@ It searches the published index; `--bundle URL|DIR` points it elsewhere.
 
 Tools: `search_<corpus>` (same parameters and result shape as
 `slicer-skill-search-mcp.py`, with a `url` instead of `abs_path`), `read_file`,
-`list_files`, `index_status`. The cache lives in
+`list_files`, `index_status`. A forum result's `url` opens the post the match
+is in, and it also has the topic's `title`; a code result's `url` opens the
+matching lines on GitHub at the indexed commit. The cache lives in
 `~/.cache/slicer-skill-static-index`. Query embeddings use transformers.js
 (`--dtype fp32` by default, `--no-vectors` for lexical only).
 

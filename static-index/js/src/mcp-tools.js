@@ -24,8 +24,10 @@ Three modes are available — pick by the *shape* of your query:
   mode="auto"      Hybrid when vector search is available, else lexical.
                    This is the default.
 
-Returns top-K matches as {path, url, score, line, snippet}. Call read_file
-with this corpus and a result's path to read the whole file.`;
+Returns top-K matches as {path, url, score, line, snippet}; forum matches also
+have the topic's title, and their url opens the post the match is in. Code urls
+open the matching lines at the indexed commit. Call read_file with this corpus
+and a result's path to read the whole file.`;
 
 function ok(value) {
   return typeof value === "string" ? value : JSON.stringify(value, null, 2);

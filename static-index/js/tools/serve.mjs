@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Development server: serves a bundle the way a bucket would (Range requests,
-// CORS), plus this package's files so demo/index.html can load src/.
+// CORS), plus this package's files so the search page (index.html) can load src/.
 //
 //   node tools/serve.mjs --bundle ../../static-bundle [--port 8791] [--verbose]
-//   open http://localhost:8791/demo/?bundle=/bundle
+//   open http://localhost:8791/?bundle=/bundle
 //
 // Python's http.server cannot be used for this: it ignores Range.
 
@@ -108,8 +108,12 @@ export function createHandler(mounts, { verbose = false, stats = { requests: 0, 
     if (hit.forbidden) return res.writeHead(403).end();
     try {
       if ((await stat(hit.file)).isDirectory()) {
-        res.writeHead(301, { Location: `${pathname}/` });
-        return res.end();
+        if (!pathname.endsWith("/")) {
+          res.writeHead(301, { Location: `${pathname}/` });
+          return res.end();
+        }
+        hit.file = path.join(hit.file, "index.html");
+        await stat(hit.file);
       }
     } catch {
       return res.writeHead(404).end();
@@ -142,6 +146,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const { server } = createServer({ "/bundle": path.resolve(bundle), "/": PKG_ROOT }, { verbose: args.includes("--verbose") });
   server.listen(port, () => {
     console.error(`serving ${path.resolve(bundle)} at http://localhost:${port}/bundle`);
-    console.error(`demo:   http://localhost:${port}/demo/?bundle=/bundle`);
+    console.error(`search: http://localhost:${port}/?bundle=/bundle`);
   });
 }

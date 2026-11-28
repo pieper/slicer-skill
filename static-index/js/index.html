@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slicer search</title>
+<meta name="description" content="Search the 3D Slicer forum and source code, updated daily. Runs in your browser.">
+<style>
+  :root {
+    --bg: #f7f7f5; --fg: #1d1f22; --muted: #686d74; --line: #e2e2de; --card: #ffffff;
+    --accent: #1f5fbf; --code: #f4f4f1; --on: #fff6d6; --mark: #ffe58a; --mark-fg: #1d1f22;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17181a; --fg: #e8e8e6; --muted: #9a9ea5; --line: #33353a; --card: #1f2023;
+            --accent: #7fb0ff; --code: #191a1c; --on: #2f2a17; --mark: #6b5a12; --mark-fg: #fff8dc; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header, main, footer { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 28px; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+  .sub a { color: var(--accent); }
+  form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  input, select, button { font: inherit; color: inherit; background: var(--card);
+                          border: 1px solid var(--line); border-radius: 8px; padding: 7px 11px; }
+  input[type=search] { width: 100%; font-size: 16px; padding: 9px 12px; }
+  button { cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--card); font-weight: 600; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 10px 0 6px;
+          font-size: 14px; color: var(--muted); }
+  .opts select { padding: 4px 8px; }
+  #status { font-size: 13px; color: var(--muted); min-height: 1.6em; margin: 6px 0 14px; }
+  section { margin: 0 0 26px; }
+  section > h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+                 margin: 0 0 8px; font-weight: 600; }
+  .hit { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+         padding: 12px 14px; margin-bottom: 10px; }
+  .hit h3 { font-size: 16px; margin: 0; line-height: 1.35; }
+  .hit h3 a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+  .hit h3 a:hover, .meta a:hover { text-decoration: underline; }
+  .meta { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
+  .meta a { color: inherit; }
+  .post { position: relative; overflow-wrap: anywhere; font-size: 14.5px; white-space: normal; }
+  .post table { display: block; max-width: 100%; overflow-x: auto; }
+  .post.clamp { max-height: 17em; overflow: hidden;
+                -webkit-mask-image: linear-gradient(#000 75%, transparent); mask-image: linear-gradient(#000 75%, transparent); }
+  .post.clamp.scrolled { -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 75%, transparent);
+                         mask-image: linear-gradient(transparent, #000 15%, #000 75%, transparent); }
+  .post p { margin: 0 0 0.6em; }
+  .post img { max-width: 100%; height: auto; border-radius: 4px; }
+  .post img.emoji { width: 1.2em; height: 1.2em; vertical-align: -0.2em; }
+  .post img.avatar { width: 20px; height: 20px; border-radius: 50%; vertical-align: middle; }
+  .post aside.quote, .post blockquote { border-left: 3px solid var(--line); margin: 0.4em 0 0.8em;
+                                        padding: 2px 0 2px 10px; color: var(--muted); }
+  .post aside.onebox { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin: 0.4em 0 0.8em; }
+  .post aside.onebox img { max-height: 120px; }
+  .post pre, .code { background: var(--code); border: 1px solid var(--line); border-radius: 6px;
+                     font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; }
+  .post pre { padding: 8px 10px; }
+  .post code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .post a { color: var(--accent); }
+  .post table { border-collapse: collapse; font-size: 13px; }
+  .post td, .post th { border: 1px solid var(--line); padding: 2px 6px; }
+  .code { margin: 0; padding: 6px 0; }
+  .code .row { display: block; padding: 0 10px 0 0; white-space: pre; min-width: max-content; }
+  .code .row.on { background: var(--on); }
+  .code .ln { display: inline-block; width: 4.5em; padding-right: 1em; text-align: right; color: var(--muted);
+              user-select: none; }
+  mark { background: var(--mark); color: var(--mark-fg); border-radius: 2px; padding: 0 1px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 13px; }
+  .actions button { padding: 3px 10px; font-size: 13px; }
+  .actions a { color: var(--accent); text-decoration: none; }
+  .more { font-size: 13px; padding: 4px 12px; }
+  .empty { color: var(--muted); font-size: 14px; }
+  footer { color: var(--muted); font-size: 13px; padding-bottom: 48px; border-top: 1px solid var(--line); padding-top: 14px; }
+  footer a { color: var(--accent); }
+  footer button { font-size: 12px; padding: 3px 9px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Search 3D Slicer's forum and source</h1>
+  <p class="sub">The <a href="https://discourse.slicer.org">Slicer forum</a>, the Slicer source and its CTK, vtkAddon and
+    SlicerExecutionModel dependencies, indexed daily. The search runs in your browser: each query downloads only the
+    small pieces of the index it needs, and keeps them for next time.</p>
+  <form id="f" role="search">
+    <input type="search" id="q" placeholder="e.g. how do I export a segmentation to STL" aria-label="Search" autofocus>
+    <button class="primary">Search</button>
+  </form>
+  <div class="opts">
+    <label>In <select id="corpus"><option value="">everything</option></select></label>
+    <label><input type="checkbox" id="semantic"> match meaning, not just words
+      <span id="semanticNote">(downloads a 23 MB model once)</span></label>
+  </div>
+  <div id="status" role="status" aria-live="polite">Loading the index…</div>
+</header>
+<main id="results"></main>
+<footer>
+  <p id="about"></p>
+  <p>Also usable by AI agents as an MCP server, and from any web page:
+    see <a href="https://github.com/pieper/slicer-skill/tree/main/static-index">slicer-skill/static-index</a>.
+    <button id="clear" type="button">Clear this browser's copy of the index</button></p>
+</footer>
+
+<script type="module">
+  import { Bundle, forumPost, transformersEmbedder } from "./src/index.js";
+
+  const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const FORUM = "https://discourse.slicer.org/";
+  const LABELS = { discourse: "Slicer forum", source: "Slicer source", ctk: "CTK", vtkaddon: "vtkAddon",
+                   slicerexecutionmodel: "SlicerExecutionModel" };
+  const ORDER = Object.keys(LABELS);
+  const FIRST = { discourse: 6, source: 6 }; // results per corpus when searching everything (others: 3)
+  const MORE = 20;
+  const saved = {
+    get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+  };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const fmt = (n) => (n > 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} kB`);
+  const label = (name) => LABELS[name] || name;
+
+  // ── the index ────────────────────────────────────────────────────────────
+
+  const embedder = transformersEmbedder({
+    dtype: "q8",
+    importer: () => import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.1"),
+  });
+  let bundle;
+  try {
+    bundle = await Bundle.open(params.get("bundle") || ".");
+  } catch (e) {
+    $("status").textContent = `The index could not be opened: ${e.message}`;
+    throw e;
+  }
+  window.slicerSearch = { bundle };
+  const names = [...ORDER.filter((n) => bundle.manifest.corpora[n]), ...bundle.corpusNames.filter((n) => !LABELS[n])];
+  for (const name of names) $("corpus").append(new Option(label(name), name));
+
+  function about() {
+    const m = bundle.manifest;
+    const parts = names.map((n) => {
+      const c = m.corpora[n];
+      const from = c.repo ? `<a href="${esc(c.commit ? `${c.repo}/tree/${c.commit}` : c.repo)}">${esc(label(n))}</a>` : esc(label(n));
+      return `${from} (${c.n_docs.toLocaleString()} ${n === "discourse" ? "topics" : "files"})`;
+    });
+    $("about").innerHTML = `Index of ${esc(m.generated_at.slice(0, 10))}: ${parts.join(", ")}.`;
+  }
+  about();
+
+  function sessionNote() {
+    const s = bundle.store.stats;
+    return `Index of ${bundle.manifest.generated_at.slice(0, 10)} · this visit downloaded ${fmt(s.fetchedBytes)}` +
+      (s.persistHits ? `, ${s.persistHits} pieces came from this browser's copy` : "");
+  }
+  $("status").textContent = sessionNote();
+
+  // ── semantic search: the query embedding model, loaded on first use ─────
+
+  let modelReady = false;
+  function useSemantic(on) {
+    bundle.embedder = on ? embedder : null;
+    $("semanticNote").hidden = modelReady || !on;
+    if (on && !modelReady) {
+      embedder.embed("warm up").then(() => { modelReady = true; $("semanticNote").hidden = true; }).catch(() => {});
+    }
+  }
+  $("semantic").checked = (params.get("semantic") ?? saved.get("slicerSearch.semantic") ?? "1") === "1";
+  useSemantic($("semantic").checked);
+  $("semantic").addEventListener("change", () => {
+    saved.set("slicerSearch.semantic", $("semantic").checked ? "1" : "0");
+    useSemantic($("semantic").checked);
+    if ($("q").value.trim()) search();
+  });
+
+  // ── highlighting ─────────────────────────────────────────────────────────
+
+  const STOP = new Set("about after also and any are can could does for from get have how into its not one only that the then this use using what when where which why will with would you your".split(" "));
+  function termPattern(q) {
+    const terms = [...new Set(q.toLowerCase().match(/[\p{L}\p{N}_]{3,}/gu) || [])].filter((t) => !STOP.has(t));
+    terms.sort((a, b) => b.length - a.length);
+    return terms.length ? new RegExp(terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "giu") : null;
+  }
+  const markText = (text, re) => (re ? esc(text).replace(re, (m) => `<mark>${m}</mark>`) : esc(text));
+  function markNodes(root, re) {
+    if (!re) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      re.lastIndex = 0;
+      if (!re.test(node.data)) continue;
+      const span = document.createElement("span");
+      span.innerHTML = markText(node.data, re);
+      node.replaceWith(...span.childNodes);
+    }
+  }
+
+  // ── forum posts: the archive keeps each post's HTML; show it, made safe ──
+
+  let purifier = null;
+  function sanitizer() {
+    purifier ??= import("https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.es.mjs").then(({ default: DOMPurify }) => {
+      DOMPurify.addHook("afterSanitizeAttributes", (node) => {
+        if (node.tagName === "IMG") {
+          node.setAttribute("loading", "lazy"); // set while the node is inert, before it can load
+          node.setAttribute("decoding", "async");
+          node.setAttribute("referrerpolicy", "no-referrer");
+          const src = node.getAttribute("src");
+          if (src) node.setAttribute("src", new URL(src, FORUM).href);
+        }
+        if (node.tagName === "A" && node.getAttribute("href")) {
+          node.setAttribute("href", new URL(node.getAttribute("href"), FORUM).href);
+          node.setAttribute("target", "_blank");
+          node.setAttribute("rel", "noopener noreferrer");
+        }
+      });
+      return DOMPurify;
+    }).catch(() => null);
+    return purifier;
+  }
+
+  async function postBody(html) {
+    const DOMPurify = await sanitizer();
+    const div = document.createElement("div");
+    if (!DOMPurify) {
+      div.textContent = new DOMParser().parseFromString(html, "text/html").body.textContent;
+      return div;
+    }
+    div.append(DOMPurify.sanitize(html, {
+      RETURN_DOM_FRAGMENT: true,
+      FORBID_TAGS: ["style", "svg", "iframe", "form", "input", "button", "video", "audio", "object", "embed"],
+      FORBID_ATTR: ["style"],
+    }));
+    div.querySelectorAll(".lightbox-wrapper .meta, .onebox-metadata").forEach((e) => e.remove());
+    return div;
+  }
+
+  // ── result cards ─────────────────────────────────────────────────────────
+
+  async function forumCard(name, hit, re) {
+    const card = document.createElement("article");
+    card.className = "hit forum";
+    const file = await bundle.readFile(name, hit.path, { offset: 1, limit: 1e7 });
+    const p = forumPost(file?.text ?? "", hit.line);
+    const topic = p.topicUrl || hit.url;
+    const date = p.date ? p.date.slice(0, 10) : "";
+    card.innerHTML = `<h3><a href="${esc(topic)}" target="_blank" rel="noopener">${esc(hit.title || p.title || hit.path)}</a></h3>
+      <div class="meta">${p.post ? `<a href="${esc(hit.url)}" target="_blank" rel="noopener">Post #${p.post}</a> by ${esc(p.author)}${date ? ` · ${esc(date)}` : ""}` : esc(date)}</div>`;
+    const body = p.post ? await postBody(p.body) : Object.assign(document.createElement("div"), { textContent: hit.snippet });
+    body.classList.add("post", "clamp");
+    markNodes(body, re);
+    card.append(body);
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    actions.innerHTML = `<a href="${esc(hit.url)}" target="_blank" rel="noopener">Open ${p.post ? "this post" : "the topic"} in the forum</a>`;
+    card.append(actions);
+    requestAnimationFrame(() => {
+      // Show the matching part of a long post, and offer the rest.
+      const first = body.querySelector("mark");
+      if (first && first.offsetTop > body.clientHeight * 0.6) {
+        body.scrollTop = first.offsetTop - 50;
+        body.classList.add("scrolled");
+      }
+      if (body.scrollHeight > body.clientHeight + 4) {
+        const more = document.createElement("button");
+        more.type = "button";
+        more.textContent = "Show the whole post";
+        more.onclick = () => { body.classList.remove("clamp", "scrolled"); body.scrollTop = 0; more.remove(); };
+        actions.prepend(more);
+      } else body.classList.remove("clamp");
+    });
+    return card;
+  }
+
+  function codeRows(text, first, on, re) {
+    return text.split("\n").map((line, i) => {
+      const n = first + i;
+      return `<span class="row${n >= on[0] && n <= on[1] ? " on" : ""}"><span class="ln">${n}</span>${markText(line, re)}</span>`;
+    }).join("");
+  }
+
+  function codeCard(name, hit, re) {
+    const c = bundle.manifest.corpora[name];
+    const repo = (c.repo || "").replace(/^https:\/\/github\.com\//, "") || label(name);
+    const n = hit.snippet.split("\n").length;
+    const on = [hit.line, hit.line + n - 1];
+    const card = document.createElement("article");
+    card.className = "hit code-hit";
+    card.innerHTML = `<h3><a href="${esc(hit.url)}" target="_blank" rel="noopener">${esc(hit.path)}</a></h3>
+      <div class="meta">${esc(repo)} · lines ${on[0]}–${on[1]}${c.commit ? ` at ${esc(c.commit.slice(0, 10))}` : ""}</div>
+      <pre class="code">${codeRows(hit.snippet, hit.line, on, re)}</pre>
+      <div class="actions"><button type="button">More context</button>
+        <a href="${esc(hit.url)}" target="_blank" rel="noopener">Open on GitHub</a></div>`;
+    const button = card.querySelector("button");
+    button.onclick = async () => {
+      button.disabled = true;
+      const start = Math.max(1, on[0] - 15);
+      const r = await bundle.readFile(name, hit.path, { offset: start, limit: n + 30 });
+      if (r) card.querySelector(".code").innerHTML = codeRows(r.text, r.start_line, on, re);
+      button.remove();
+    };
+    return card;
+  }
+
+  // ── searching ────────────────────────────────────────────────────────────
+
+  async function fillSection(section, name, q, topK, re) {
+    const list = section.querySelector(".list");
+    const r = await bundle.search(name, q, { topK });
+    const cards = await Promise.all(r.results.map((h) => (name === "discourse" ? forumCard(name, h, re) : codeCard(name, h, re))));
+    list.replaceChildren(...cards);
+    section.querySelector(".more")?.remove();
+    if (!cards.length) {
+      list.innerHTML = `<p class="empty">No matches.</p>`;
+    } else if (r.results.length === topK && topK < MORE) {
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "more";
+      more.textContent = `More from ${label(name)}`;
+      more.onclick = () => { more.disabled = true; fillSection(section, name, q, MORE, re); };
+      section.append(more);
+    }
+    return r;
+  }
+
+  let current = 0;
+  async function search() {
+    const q = $("q").value.trim();
+    if (!q) return;
+    const only = $("corpus").value;
+    const url = new URL(location.href);
+    url.searchParams.set("q", q);
+    if (only) url.searchParams.set("in", only); else url.searchParams.delete("in");
+    history.replaceState(null, "", url);
+    document.title = `${q} · Slicer search`;
+
+    const id = ++current;
+    const re = termPattern(q);
+    const which = only ? [only] : names;
+    const t0 = performance.now();
+    $("status").textContent = bundle.embedder && !modelReady
+      ? "Loading the meaning model (23 MB, first time only)…" : "Searching…";
+    const sections = which.map((name) => {
+      const s = document.createElement("section");
+      s.innerHTML = `<h2>${esc(label(name))}</h2><div class="list"><p class="empty">Searching…</p></div>`;
+      return s;
+    });
+    $("results").replaceChildren(...sections);
+    const results = await Promise.all(which.map((name, i) =>
+      fillSection(sections[i], name, q, only ? MORE : (FIRST[name] ?? 3), re).catch((e) => {
+        sections[i].querySelector(".list").innerHTML = `<p class="empty">Search failed: ${esc(e.message)}</p>`;
+        return null;
+      })));
+    if (id !== current) return;
+    if (!only) sections.forEach((s, i) => { if (!results[i]?.results.length) s.remove(); });
+    if (!$("results").children.length) $("results").innerHTML = `<p class="empty">No matches in any part of the index.</p>`;
+    const mode = results.find(Boolean)?.mode ?? "";
+    $("status").textContent = `${mode === "hybrid" ? "Words and meaning" : "Words"}, ${Math.round(performance.now() - t0)} ms · ${sessionNote()}`;
+  }
+
+  $("f").addEventListener("submit", (ev) => { ev.preventDefault(); search(); });
+  $("corpus").addEventListener("change", () => { if ($("q").value.trim()) search(); });
+  addEventListener("keydown", (ev) => {
+    if (ev.key === "/" && document.activeElement !== $("q")) { ev.preventDefault(); $("q").focus(); }
+  });
+  $("clear").addEventListener("click", async () => {
+    const n = await bundle.store.gc([]);
+    $("status").textContent = `Cleared ${n} pieces of the index from this browser.`;
+  });
+
+  if (params.get("in") && bundle.manifest.corpora[params.get("in")]) $("corpus").value = params.get("in");
+  if (params.get("q")) {
+    $("q").value = params.get("q");
+    search();
+  }
+</script>
+</body>
+</html>
