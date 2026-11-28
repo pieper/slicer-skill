@@ -9,7 +9,12 @@
 
 const IS_BROWSER = typeof window !== "undefined" || typeof WorkerGlobalScope !== "undefined";
 
-export class StoreError extends Error {}
+export class StoreError extends Error {
+  constructor(message, status) {
+    super(message);
+    this.status = status; // HTTP status, when the server answered
+  }
+}
 
 /** Reads a bundle over HTTP(S). Needs a server (or bucket) that honours Range. */
 export class HttpStore {
@@ -28,7 +33,7 @@ export class HttpStore {
   async read(path, { fresh = false } = {}) {
     const init = fresh && IS_BROWSER ? { cache: "no-cache" } : {};
     const res = await this.fetch(this.url(path), init);
-    if (!res.ok) throw new StoreError(`GET ${path}: HTTP ${res.status}`);
+    if (!res.ok) throw new StoreError(`GET ${path}: HTTP ${res.status}`, res.status);
     const buf = new Uint8Array(await res.arrayBuffer());
     this.requests++;
     this.bytes += buf.byteLength;
@@ -41,7 +46,7 @@ export class HttpStore {
       headers: { Range: `bytes=${start}-${end - 1}` },
     });
     if (res.status !== 206 && res.status !== 200) {
-      throw new StoreError(`GET ${path} [${start}, ${end}): HTTP ${res.status}`);
+      throw new StoreError(`GET ${path} [${start}, ${end}): HTTP ${res.status}`, res.status);
     }
     let buf = new Uint8Array(await res.arrayBuffer());
     this.requests++;

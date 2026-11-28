@@ -2,7 +2,7 @@
 
 import { decodeText } from "./codec.js";
 import { Corpus } from "./corpus.js";
-import { CachedStore, defaultPersist, openStore } from "./store.js";
+import { CachedStore, defaultPersist, openStore, StoreError } from "./store.js";
 
 const SUPPORTED_FORMAT = 1;
 
@@ -18,19 +18,22 @@ export class Bundle {
    *   embedder   object with async embed(text) -> Float32Array, or null for lexical only
    *   persist    persistent cache backend; default IndexedDB in browsers,
    *              a directory in Node when cacheDir is given, else none
+   *   maxAge     ms after which a search first re-reads manifest.json (default 1 h)
    */
-  static async open(location, { fetch, persist, cacheDir, memoryLimit, embedder = null } = {}) {
+  static async open(location, { fetch, persist, cacheDir, memoryLimit, embedder = null, maxAge } = {}) {
     const inner = openStore(location, { fetch });
     const backend = persist === undefined ? defaultPersist({ cacheDir }) : persist;
     const store = new CachedStore(inner, { persist: backend, memoryLimit });
-    const bundle = new Bundle(store, embedder);
+    const bundle = new Bundle(store, embedder, maxAge);
     await bundle.refresh();
     return bundle;
   }
 
-  constructor(store, embedder) {
+  constructor(store, embedder, maxAge = 3600e3) {
     this.store = store;
     this.embedder = embedder;
+    this.maxAge = maxAge;
+    this.checkedAt = 0;
     this.manifest = null;
     this.corpora = new Map();
     this.embedError = null;
@@ -49,7 +52,24 @@ export class Bundle {
       const b = manifest.corpora[name]?.segments;
       if (JSON.stringify(a) !== JSON.stringify(b)) this.corpora.delete(name);
     }
+    this.checkedAt = Date.now();
     return manifest;
+  }
+
+  /**
+   * Run a read against a current manifest. A publisher may delete the segments of older
+   * manifests (GitHub Pages keeps only the previous version's), so a long-running client
+   * re-reads the manifest once it is maxAge old, and again if a file it lists has gone.
+   */
+  async #current(read) {
+    if (Date.now() - this.checkedAt >= this.maxAge) await this.refresh().catch(() => {});
+    try {
+      return await read();
+    } catch (err) {
+      if (!(err instanceof StoreError && err.status === 404)) throw err;
+      await this.refresh();
+      return read();
+    }
   }
 
   get corpusNames() {
@@ -86,7 +106,11 @@ export class Bundle {
    * Search one corpus. Returns the same JSON shape as the local Python MCP
    * server: {corpus, query, mode, lexical_weight, vector_weight, results}.
    */
-  async search(name, query, { topK = 10, mode = "auto", lexicalWeight = 1, vectorWeight = 1, nprobe } = {}) {
+  async search(name, query, opts = {}) {
+    return this.#current(() => this.#search(name, query, opts));
+  }
+
+  async #search(name, query, { topK = 10, mode = "auto", lexicalWeight = 1, vectorWeight = 1, nprobe } = {}) {
     const corpus = await this.corpus(name);
     topK = Math.max(1, Math.min(Number(topK) || 10, 50));
     if (!["auto", "lexical", "vector", "hybrid"].includes(mode)) {
@@ -122,11 +146,11 @@ export class Bundle {
   }
 
   async readFile(name, path, opts) {
-    return (await this.corpus(name)).readFile(path, opts);
+    return this.#current(async () => (await this.corpus(name)).readFile(path, opts));
   }
 
   async listFiles(name, pattern, limit) {
-    return (await this.corpus(name)).listPaths(pattern, limit);
+    return this.#current(async () => (await this.corpus(name)).listPaths(pattern, limit));
   }
 
   status() {

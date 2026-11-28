@@ -2,18 +2,22 @@
 
 The slicer-skill search (BM25 + embeddings over the Slicer source, the
 Discourse archive, CTK, vtkAddon and SlicerExecutionModel) published as plain
-files in a bucket, and a JavaScript client that searches them with HTTP Range
-requests. No server runs anywhere: a browser tab or a local MCP server fetches
-only the bytes a query needs and caches them.
+files, and a JavaScript client that searches them with HTTP Range requests. No
+server runs anywhere: a browser tab or a local MCP server fetches only the
+bytes a query needs and caches them.
+
+It is rebuilt daily and published at **https://pieper.github.io/slicer-skill/**
+([search it in the browser](https://pieper.github.io/slicer-skill/demo/?bundle=..)).
 
 ```
 scripts/build_static_index.py        build or incrementally update a bundle
 scripts/static_index_lib.py          format writer + reference reader (Python)
 scripts/check_static_index.py        check a published bundle
+scripts/mirror_static_index.py       copy a published bundle (before a Pages deploy)
 scripts/slicer_pinned_deps.py        dependency commits a Slicer checkout pins
 static-index/FORMAT.md               the file format
 static-index/js/                     the client: library, MCP server, demo page, tests
-.github/workflows/publish-static-index.yml   daily incremental publish to R2
+.github/workflows/publish-static-index.yml   daily incremental publish to GitHub Pages
 ```
 
 ## How it stays cacheable as the corpora grow
@@ -73,9 +77,11 @@ indexes, so nothing is re-embedded.
 ### As an MCP server (Claude Code, Gemini CLI, …)
 
 ```sh
-claude mcp add slicer-skill-static -- node /path/to/slicer-skill/static-index/js/bin/slicer-skill-search-mcp.mjs \
-    --bundle https://<public bucket URL>
+cd /path/to/slicer-skill/static-index/js && npm install
+claude mcp add slicer-skill-static -- node /path/to/slicer-skill/static-index/js/bin/slicer-skill-search-mcp.mjs
 ```
+
+It searches the published index; `--bundle URL|DIR` points it elsewhere.
 
 Tools: `search_<corpus>` (same parameters and result shape as
 `slicer-skill-search-mcp.py`, with a `url` instead of `abs_path`), `read_file`,
@@ -87,7 +93,7 @@ Tools: `search_<corpus>` (same parameters and result shape as
 
 ```js
 import { Bundle, transformersEmbedder, toolSpecs } from "./static-index/js/src/index.js";
-const bundle = await Bundle.open("https://<public bucket URL>", {
+const bundle = await Bundle.open("https://pieper.github.io/slicer-skill", {
   embedder: transformersEmbedder({
     dtype: "q8",
     importer: () => import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.1"),
@@ -105,31 +111,32 @@ STATIC_INDEX_BUNDLE=static-bundle .venv/bin/python scripts/test_static_index.py
 cd static-index/js && npm test                       # RUN_EMBED_TEST=1 also checks the embedder
 ```
 
-## Publishing to Cloudflare R2
+## Publishing
 
-1. Create a bucket and connect a custom domain to it. The `r2.dev` address is
-   rate-limited and meant for development only.
-2. Add this CORS policy to the bucket:
-   ```json
-   [{"AllowedOrigins": ["*"], "AllowedMethods": ["GET", "HEAD"], "AllowedHeaders": ["Range"],
-     "ExposeHeaders": ["Content-Range", "Content-Length", "ETag", "Accept-Ranges"], "MaxAgeSeconds": 86400}]
-   ```
-3. Create an R2 API token with Object Read & Write on that bucket only.
-4. In the GitHub repository settings, add:
-   - variables `STATIC_INDEX_PUBLIC_URL` (for example
-     `https://index.example.org/slicer-skill`), `R2_BUCKET` and
-     `STATIC_INDEX_PREFIX` (here `slicer-skill`)
-   - secrets `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`
-5. Run **Publish static search index** by hand once. The first run embeds
-   every chunk (about an hour on a GitHub runner); later daily runs embed only
-   new chunks and upload a delta.
+`.github/workflows/publish-static-index.yml` runs daily on GitHub Actions and
+publishes on the repository's GitHub Pages site. Pages answers Range requests
+and sends `Access-Control-Allow-Origin: *`, so any page can search the index.
+The client sends only a single-range `Range` header, which browsers do not
+preflight (Pages refuses preflight requests).
 
-The workflow does nothing until `STATIC_INDEX_PUBLIC_URL` is set.
+A deploy replaces the whole site, so the job first copies the live index
+(`mirror_static_index.py`), builds on top of it, and deploys the result: the
+current segments plus the previous manifest's, kept one more day for clients
+that still hold it. Clients re-read the manifest after an hour, or when a file
+it lists has gone. A day with no changes deploys nothing. The site stays small
+(the index is about 130 MB; Pages allows 1 GB).
+
+To set it up in a fork: Settings → Pages → Source: **GitHub Actions**, then run
+**Publish static search index** by hand once. The first run embeds every chunk
+(about an hour); later runs embed only new chunks and take a few minutes. The
+job re-enables itself on each scheduled run, because GitHub switches off
+schedules in repositories without activity for 60 days.
+
+The bundle is plain files, so any static host that honours Range requests
+works as well, for example an S3 or R2 bucket (upload `seg/` before
+`manifest.json`, and allow `Range` in its CORS policy).
 
 Not done yet:
-- **Deleting old segments from the bucket.** They are harmless, since clients
-  holding an old manifest still need them; an R2 lifecycle rule or a script
-  can remove segments unreferenced for more than a week.
 - **A middle tier between base and delta**, if deltas turn out to churn.
 - **An opt-in background prefetch of a corpus's vectors**, so semantic search
   becomes exact and fully local after warm-up.

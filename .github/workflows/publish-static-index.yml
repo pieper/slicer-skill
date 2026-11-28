@@ -1,17 +1,16 @@
 # Rebuilds the static search index from the current corpora and publishes it
-# to a Cloudflare R2 bucket (any S3-compatible bucket works the same way).
+# on this repository's GitHub Pages site (https://<owner>.github.io/<repo>/),
+# with the in-browser search demo at demo/.
 #
-# Incremental: the builder compares against the published manifest, so a run
-# normally uploads one small delta segment per changed corpus plus
-# manifest.json. Base segments are rebuilt only when a delta grows past 15% of
-# its base, on a format change, or when run manually with "rebase".
+# A Pages deploy replaces the whole site, so the job first copies the live
+# index, then builds on top of it. Unchanged corpora keep their segments, a
+# changed corpus gets a new small delta (or, now and then, a new base), and
+# the segments of the manifest being replaced stay one more day for clients
+# that still hold it. When nothing changed, nothing is deployed.
 #
-# Setup (see static-index/README.md):
-#   vars:    STATIC_INDEX_PUBLIC_URL  public https URL of the bundle root
-#            R2_BUCKET                bucket name
-#            STATIC_INDEX_PREFIX      key prefix inside the bucket (may be empty)
-#   secrets: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY
-#            (an R2 API token with Object Read & Write on that bucket only)
+# Setup: Settings → Pages → Build and deployment → Source: GitHub Actions.
+# Then run this workflow once by hand. The first run embeds every chunk (about
+# an hour); later runs embed only new chunks and take a few minutes.
 
 name: Publish static search index
 
@@ -27,37 +26,34 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+  actions: write # to keep the daily schedule switched on (last step of build)
 
 concurrency:
   group: publish-static-index
   cancel-in-progress: false
 
 jobs:
-  publish:
-    if: vars.STATIC_INDEX_PUBLIC_URL != ''
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 300
-    env:
-      PUBLIC_URL: ${{ vars.STATIC_INDEX_PUBLIC_URL }}
-      R2_BUCKET: ${{ vars.R2_BUCKET }}
-      R2_PREFIX: ${{ vars.STATIC_INDEX_PREFIX }}
-      R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
-      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-      AWS_DEFAULT_REGION: auto
-      # R2 does not accept every checksum the AWS CLI now sends by default.
-      AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
-      AWS_RESPONSE_CHECKSUM_VALIDATION: WHEN_REQUIRED
+    outputs:
+      deploy: ${{ steps.build.outputs.manifest_changed }}
+      url: ${{ steps.pages.outputs.base_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: scripts/requirements.txt
 
       - run: pip install -r scripts/requirements.txt
+
+      - id: pages
+        uses: actions/configure-pages@v6
 
       - name: Fetch corpora
         run: |
@@ -73,48 +69,89 @@ jobs:
           done
 
       # Embeddings are cached by chunk text, so only new or edited chunks are
-      # embedded. Without this cache the first run embeds ~180k chunks (~1 h).
+      # embedded. Without this cache a run embeds ~180k chunks (~1 h).
       - name: Restore embedding cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .static-index-emb-cache
           key: static-index-emb-${{ hashFiles('scripts/vector_lib.py') }}-${{ github.run_id }}
           restore-keys: static-index-emb-${{ hashFiles('scripts/vector_lib.py') }}-
 
+      - name: Copy the live index
+        run: python scripts/mirror_static_index.py "${{ steps.pages.outputs.base_url }}" site
+
       - name: Build
         id: build
         run: |
-          python scripts/build_static_index.py --out static-bundle --prev "$PUBLIC_URL" \
-            --report build-report.json ${{ inputs.rebase && '--rebase' || '' }}
+          python scripts/build_static_index.py --out site --report build-report.json \
+            ${{ inputs.rebase && '--rebase' || '' }}
           cat build-report.json
           echo "embeddings_added=$(jq .embeddings_added build-report.json)" >> "$GITHUB_OUTPUT"
           echo "manifest_changed=$(jq .manifest_changed build-report.json)" >> "$GITHUB_OUTPUT"
 
       - name: Save embedding cache
         if: steps.build.outputs.embeddings_added != '0'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .static-index-emb-cache
           key: static-index-emb-${{ hashFiles('scripts/vector_lib.py') }}-${{ github.run_id }}
 
-      # Segments first, manifest last: a client never sees a manifest that
-      # points at files that are not there yet. Old segments stay in place for
-      # clients still holding the previous manifest.
-      - name: Upload
+      - name: Check the new index
         if: steps.build.outputs.manifest_changed == 'true'
-        run: |
-          dest="s3://$R2_BUCKET/${R2_PREFIX:+$R2_PREFIX/}"
-          if [ -d static-bundle/seg ]; then
-            aws s3 cp static-bundle/seg "${dest}seg" --recursive --only-show-errors \
-              --endpoint-url "$R2_ENDPOINT" --content-type application/octet-stream \
-              --cache-control "public, max-age=31536000, immutable"
-          fi
-          aws s3 cp static-bundle/manifest.json "${dest}manifest.json" --only-show-errors \
-            --endpoint-url "$R2_ENDPOINT" --content-type application/json \
-            --cache-control "public, max-age=300"
+        run: python scripts/check_static_index.py site
 
-      - name: Check the published bundle
+      - name: Add the search demo
         if: steps.build.outputs.manifest_changed == 'true'
         run: |
+          cp -R static-index/js/src static-index/js/demo site/
+          cat > site/index.html <<'EOF'
+          <!doctype html>
+          <meta charset="utf-8">
+          <title>slicer-skill search index</title>
+          <meta http-equiv="refresh" content="0; url=demo/?bundle=..">
+          <p>The slicer-skill search index (<a href="manifest.json">manifest.json</a>).
+          <a href="demo/?bundle=..">Search it in the browser</a>, or see
+          <a href="https://github.com/${{ github.repository }}/tree/main/static-index">static-index</a>.</p>
+          EOF
+
+      - if: steps.build.outputs.manifest_changed == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      # GitHub switches off scheduled workflows in a public repository after
+      # 60 days without activity. Enabling it again through the API restarts
+      # that count, without commits.
+      - name: Keep the daily schedule on
+        if: ${{ !cancelled() && github.event_name == 'schedule' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/publish-static-index.yml/enable"
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      # What clients see, through the public URL.
+      - name: Check the published index
+        run: |
+          pip install -q -r scripts/requirements.txt
           sleep 10
-          python scripts/check_static_index.py "$PUBLIC_URL"
+          python scripts/check_static_index.py "${{ needs.build.outputs.url }}"

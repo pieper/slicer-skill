@@ -255,6 +255,14 @@ def _write(path: Path, data: bytes) -> None:
     path.write_bytes(data)
 
 
+def segment_id(directory: Path) -> str:
+    """A segment's content address: its directory name, from its file names and contents."""
+    h = hashlib.sha256()
+    for p in sorted(directory.iterdir()):
+        h.update(p.name.encode() + b"\0" + hashlib.sha256(p.read_bytes()).digest())
+    return h.hexdigest()[:20]
+
+
 def build_segment(out_root: Path, corpus: str, kind: str, docs: list[Doc], *,
                   base_id: str | None = None, tomb: Tombstones | None = None,
                   embedder: EmbeddingCache | None = None, log=print) -> dict:
@@ -372,13 +380,8 @@ def build_segment(out_root: Path, corpus: str, kind: str, docs: list[Doc], *,
         _write(tmp / "vhead.json.gz", gz(json_bytes(vhead)))
 
     # ── content address
-    h = hashlib.sha256()
-    files = {}
-    for p in sorted(tmp.iterdir()):
-        data = p.read_bytes()
-        files[p.name] = len(data)
-        h.update(p.name.encode() + b"\0" + hashlib.sha256(data).digest())
-    seg_id = h.hexdigest()[:20]
+    files = {p.name: p.stat().st_size for p in sorted(tmp.iterdir())}
+    seg_id = segment_id(tmp)
     final = seg_parent / seg_id
     if final.exists():
         shutil.rmtree(tmp)

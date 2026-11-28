@@ -5,17 +5,18 @@
 // it reads what each query needs from the bundle with Range requests and keeps
 // it in a local cache directory.
 //
-//   slicer-skill-search-mcp --bundle https://<bucket host>/slicer-skill
+//   slicer-skill-search-mcp                                   # the published index
 //   slicer-skill-search-mcp --bundle ./static-bundle          # local directory
 //
 // Options:
-//   --bundle URL|DIR   bundle root (or env SLICER_SKILL_INDEX)
+//   --bundle URL|DIR   bundle root (or env SLICER_SKILL_INDEX; default the index
+//                      published daily at https://pieper.github.io/slicer-skill)
 //   --cache-dir DIR    persistent cache (default ~/.cache/slicer-skill-static-index;
 //                      "none" to disable)
 //   --no-vectors       lexical search only (skips loading the embedding model)
 //   --dtype fp32|q8    query embedding model precision (default fp32: exact)
 //
-// Claude Code:  claude mcp add slicer-skill-static -- node <path>/bin/slicer-skill-search-mcp.mjs --bundle <url>
+// Claude Code:  claude mcp add slicer-skill-static -- node <path>/bin/slicer-skill-search-mcp.mjs
 
 import os from "node:os";
 import path from "node:path";
@@ -28,6 +29,9 @@ import { Bundle } from "../src/bundle.js";
 import { transformersEmbedder } from "../src/embed.js";
 import { toolSpecs } from "../src/mcp-tools.js";
 import { FsBackend } from "../src/store.js";
+
+/** Published daily by .github/workflows/publish-static-index.yml. */
+const PUBLISHED = "https://pieper.github.io/slicer-skill";
 
 function arg(name, dflt) {
   const i = process.argv.indexOf(name);
@@ -47,11 +51,7 @@ function zodFor(prop, required) {
 }
 
 async function main() {
-  const location = arg("--bundle", process.env.SLICER_SKILL_INDEX);
-  if (!location) {
-    console.error("slicer-skill-search-mcp: pass --bundle URL|DIR or set SLICER_SKILL_INDEX");
-    process.exit(2);
-  }
+  const location = arg("--bundle", process.env.SLICER_SKILL_INDEX || PUBLISHED);
   const cacheArg = arg("--cache-dir", path.join(os.homedir(), ".cache", "slicer-skill-static-index"));
   const persist = cacheArg === "none" ? null : new FsBackend(cacheArg);
   const embedder = process.argv.includes("--no-vectors")

@@ -156,11 +156,12 @@ accidentally exposing sensitive data.
 ## Static search index (no local clones)
 
 `static-index/` publishes the same ranked search (BM25 + embeddings over the
-Slicer source, the Discourse archive and the dependencies) as plain files in a
-bucket. A browser tab, or `static-index/js/bin/slicer-skill-search-mcp.mjs`
-as an MCP server, then searches it with HTTP Range requests and caches what it
-fetches. Nothing has to be cloned or indexed locally. See
-[static-index/README.md](static-index/README.md).
+Slicer source, the Discourse archive and the dependencies) as plain files,
+rebuilt daily on GitHub Pages at https://pieper.github.io/slicer-skill/
+([try it](https://pieper.github.io/slicer-skill/demo/?bundle=..)). A browser
+tab, or `static-index/js/bin/slicer-skill-search-mcp.mjs` as an MCP server,
+searches it with HTTP Range requests and caches what it fetches. Nothing has to
+be cloned or indexed locally. See [static-index/README.md](static-index/README.md).
 
 ## Chat with Slicer in the browser: Slicerdome
 

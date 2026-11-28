@@ -260,6 +260,12 @@ the standard Read tool with `abs_path` to fetch full files, optionally with
 need to search a corpus the MCP doesn't index (extensions, dependencies,
 project week, coding chats), fall through to raw shell tools below.
 
+**Without local indexes (web mode).** The same search, also over CTK, vtkAddon
+and SlicerExecutionModel, is rebuilt daily at https://pieper.github.io/slicer-skill/.
+`static-index/js/bin/slicer-skill-search-mcp.mjs` serves it as MCP tools with
+the same names and parameters; hits carry a `url` instead of `abs_path`, and
+its `read_file` tool returns file contents. See `static-index/README.md`.
+
 ### Raw shell search (extensions, dependencies, on-demand corpora)
 
 When repositories are available locally, search, read, and reason over them:

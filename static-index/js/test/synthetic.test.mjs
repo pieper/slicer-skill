@@ -5,7 +5,7 @@
 // the persistent cache through the dev server.
 
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, test } from "node:test";
@@ -118,4 +118,35 @@ test("vector and hybrid search with a supplied query embedder", async () => {
   assert.equal(h.results.length, 10);
   const lexOnly = await (await Bundle.open(path.join(FIX, "delta"), { persist: null })).search("synthetic", q);
   assert.equal(lexOnly.mode, "lexical", "auto falls back to lexical without an embedder");
+});
+
+test("a client outliving its manifest's segments re-reads the manifest", async () => {
+  // GitHub Pages replaces the whole site on each publish: the old segments go away.
+  const root = mkdtempSync(path.join(tmpdir(), "static-index-live-"));
+  const live = createServer({ "/b": root });
+  await new Promise((r) => live.server.listen(0, "127.0.0.1", r));
+  try {
+    cpSync(path.join(FIX, "delta"), path.join(root, "live"), { recursive: true });
+    const url = `http://127.0.0.1:${live.server.address().port}/b/live`;
+    const bundle = await Bundle.open(url, { persist: null });
+    assert.equal((await bundle.search("synthetic", "segmentation", { mode: "lexical" })).results.length > 0, true);
+
+    rmSync(path.join(root, "live"), { recursive: true });
+    cpSync(path.join(FIX, "full"), path.join(root, "live"), { recursive: true });
+    const q = expected.queries[0];
+    const got = await bundle.search("synthetic", q, { mode: "lexical", topK: 5 });
+    const want = await (await Bundle.open(path.join(FIX, "full"), { persist: null })).search("synthetic", q, { mode: "lexical", topK: 5 });
+    assert.deepEqual(got, want, "answers from the new manifest after a 404");
+    assert.deepEqual((await bundle.corpus("synthetic")).segments.map((s) => s.id), ["acacc0aef984ab9bc341"]);
+
+    // And without a 404: a manifest older than maxAge is re-read before searching.
+    cpSync(path.join(FIX, "delta"), path.join(root, "live"), { recursive: true, force: true });
+    const fresh = await Bundle.open(url, { persist: null, maxAge: 0 });
+    cpSync(path.join(FIX, "full", "manifest.json"), path.join(root, "live", "manifest.json"));
+    await fresh.search("synthetic", q, { mode: "lexical" });
+    assert.deepEqual(fresh.manifest, JSON.parse(readFileSync(path.join(FIX, "full", "manifest.json"), "utf8")));
+  } finally {
+    live.server.close();
+    rmSync(root, { recursive: true, force: true });
+  }
 });
